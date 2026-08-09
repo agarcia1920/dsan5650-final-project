@@ -1,15 +1,13 @@
 project:
-  type: manuscript
+  type: default
   output-dir: docs
+  render:
+    - index.qmd
 
-manuscript:
-  article: index.qmd
-  code-links:
-    - repo
-    - text: Use This Template
-      icon: box-arrow-up-right
-      href: https://github.com/new?template_name=dsan5650-project-deconfounding&template_owner=jpowerj
-      target: _blank
+jupyter: dsan5650
+
+execute:
+  freeze: true
 
 format:
   html:
@@ -17,4 +15,4 @@ format:
     number-sections: true
     css: "./style.css"
     mainfont: "Caslon, serif"
-  pdf: default
+    embed-resources: false

@@ -1,0 +1,13 @@
+# Project venv (Python 3.12). Create: python -m venv .venv && .venv/bin/pip install -r requirements.txt
+numpy>=2.0,<2.5
+pandas>=2,<3
+pyarrow
+polars
+pymc
+arviz
+matplotlib
+scipy
+plotly
+graphviz
+ipykernel
+jupyter

@@ -1,5 +1,6 @@
+.venv/
 /.quarto/
 **/*.quarto_ipynb
 # Large downloaded datasets (keep locally, do not commit)
-data/raw/*
-!data/raw/.gitkeep
+data/*
+!data/processed/.gitkeep

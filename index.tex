@@ -1,0 +1,749 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else  
+    % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+
+\usepackage{bookmark}
+
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  pdftitle={Ruggedness: The Blessing of Bad Geography in Africa},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Ruggedness: The Blessing of Bad Geography in Africa}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{DSAN 5650: Causal Inference for Computational Social Science}
+\author{Alexander Garcia}
+\date{2026-08-10}
+
+\begin{document}
+\maketitle
+
+
+\subsection{Introduction}\label{sec-1}
+
+Existing literature on transit and the built environment provides a
+useful foundation for comparing the Wilshire corridor and Hudson Yards.
+In \emph{Travel Demand and the 3Ds: Density, Diversity, and Design} by
+Cervero and Kockelman, they examine how neighborhood density, land-use
+diversity, and street design influence travel behavior. They find that
+compact, mixed-use, and pedestrian-oriented environments generally
+reduce automobile travel and increase non-automobile travel. One
+especially relevant result is that neighborhoods with greater vertical
+mixing of retail uses and more four-way intersections experienced
+substantially lower vehicle miles traveled. The authors argue that
+four-way intersections can encourage walking by creating more crossing
+and access opportunities. This is particularly relevant to the Wilshire
+corridor, where dense commercial development and a walkable street grid
+already existed before the D Line extension opened.
+
+Ewing and Cervero expand on this relationship in \emph{Travel and the
+Built Environment}, a synthesis of more than 50 empirical studies
+examining how land use affects travel behavior. Their review finds that
+density, diversity, design, and accessibility all contribute to travel
+behavior, though their individual effects are generally modest.
+Importantly, these factors can have considerably larger effects when
+considered together. This supports treating transit demand as the
+product of several interacting characteristics rather than assuming that
+population or rail access alone determines ridership.
+
+Pan et al.~provide a more direct connection to rail ridership in
+\emph{What Determines Rail Transit Passenger Volume?} Using Shanghai
+Metro data, they find that passenger volume is positively associated
+with employment density and commuting distance, while stations with
+longer operating histories, transfer connections, and stronger
+integration with commercial development also tend to attract more
+riders. These findings are useful for both cases. Wilshire already
+possessed substantial employment and commercial development before rail
+service arrived, while Hudson Yards represents a case where many of
+these ridership-supporting characteristics continued developing after
+the station opened.
+
+Tao Li similarly demonstrates that the value of rail accessibility
+depends heavily on the surrounding urban environment. Examining Beijing,
+Li finds that consumers are willing to pay significantly more for rail
+access in heavily congested areas, while rail provides little additional
+travel advantage in less dense areas. This is especially relevant to Los
+Angeles, where the D Line extension entered an already congested
+Wilshire corridor. In this case, the expansion may be understood less as
+creating a new travel market and more as providing a faster,
+congestion-independent alternative within an existing one.
+
+Finally, Cervero's \emph{Urban Development on Railway-Served Land}
+examines the reverse relationship: how transit infrastructure can shape
+later development. Cervero argues that rail improvements increase
+accessibility and can raise the desirability and value of nearby land,
+creating pressure for more intensive development. However, he also
+emphasizes that this process is not automatic and often requires
+supportive zoning, infrastructure investment, and government
+involvement. This framework closely reflects Hudson Yards, where the 7
+Line extension formed part of a broader redevelopment process rather
+than simply serving a fully mature preexisting district.
+
+Taken together, these works support the central distinction examined in
+this project: the Wilshire extension entered a corridor with substantial
+existing demand and development, while Hudson Yards more closely
+reflects a case where transit accessibility and surrounding development
+evolved together over time.
+
+\subsection{Transit Environment Framework}\label{sec-2}
+
+The goal of this section is to provide clarity on the two transit
+networks examined in this project, and to outline the factors that
+influence ridership overall before building the dominant pathway in each
+case. We begin with New York City, who's mass transit system, run by the
+Metropolitan Transportation Authority (MTA), is the most extensive in
+the United States. Below I provide the current map of rail coverage to
+provide a baseline for understanding the extent of the MTA's system:
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.6\linewidth,height=\textheight,keepaspectratio]{images/mta_rail_coverage.png}
+
+}
+
+\caption{\label{fig-1}Current MTA Rail Coverage}
+
+\end{figure}%
+
+Exclusing any commuter rail lines, the MTA's system is comprised of the
+following 26 subway (heavy rail) lines: - 1 - 2 - 3 - 4 - 5 - 6 - 7 - A
+- B - C - D - E - F - G - J - L - M - N - Q - R - S (42nd Street
+Shuttle) - S (Franklin Avenue Shuttle) - S (Rockaway Shuttle) - SIR
+(Staten Island Railway) - W - Z
+
+The line at interest in this project is the 7 Line, a major east-west
+line that originates in Flushing at Main Street in Queens, and rides
+along the Roosevelt Avenue corridor until it merges onto Queens
+Boulevard in Sunnyside, before weaving through Long Island City,
+crossing the east river, and riding across Manhattan via 41st/42nd
+Street. For 88 years (1927-2015) the line terminated at the Port
+Authority Bus Terminal aat 42nd and 8th Avenue in Midtown Manhattan,
+before an extension in 2015 extended the line to 34th Street and 11th
+Avenue, at the station we know as Hudson Yards.
+
+This extension was major as it created a transit option for an area at
+the periphery of Manhattan's urban core, serving existing residents and
+generating the opportunity for new investment as the area was largely a
+rail yard prior to redevelopment efforts. As demonstrated in the EDA
+notebook, Hudson Yards initially struggled to keep up with the ridership
+numbers along the rest of the line's major hubs, especially when
+comparing to the opposing terminus of Flushing-Main Street: for example,
+in December 2015, Hudson Yards averaged 5,897 weekday entries, while
+Flushing-Main Street averaged 60,014. However, over the next few years,
+ridership at Hudson Yards grew substantially, reaching 22,835 weekday
+entries in October 2019, whereas Flushing remained relatively stable at
+around 60,000 weekday entries in the same period.
+
+At the same time as this expansion in ridership, there were significant
+changes to the surrounding built environment. The aforementioned
+redevelopment initiative brought about the construction of new office
+buildings, residential towers, and retail spaces, as well as the
+renovation of existing buildings. This was not only a physical
+transformation of the area, but also a transformation of the social and
+economic fabric of the neighborhood. High profile projects includes the
+Vessel and the Shops at Hudson Yards. Taking in all this information
+gives us a sense of the dominant pathway for ridership growth in the
+Hudson Yards area: an expansion-first transit expansion. It seems that
+the expansion of the 7 Line created a new transit market in the Hudson
+Yards area, which then attracted new development, which then attracted
+new riders. Let us now turn our attention to the Los Angeles D Line
+extension, which was the first major rail expansion in the city in over
+30 years.
+
+The Los Angeles County metro system, run by the Los Angeles County
+Metropolitan Transportation Authority (LACMTA), is rapid transit system
+that integrates heavy rail, light rail, and largely grade-separated bus
+rapid transit. Below I provide the current map of rail coverage to
+provide a baseline for understanding the extent of the LACMTA's system:
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.6\linewidth,height=\textheight,keepaspectratio]{images/la_rail_coverage.jpg}
+
+}
+
+\caption{\label{fig-2}Current LACMTA Rail Coverage}
+
+\end{figure}%
+
+The system is comprised of the following lines, with the rail types
+being indicated in parentheses: - A Line (Light Rail) - B Line (Heavy
+Rail) - C Line (Light Rail) - D Line (Heavy Rail) - E Line (Light Rail)
+- G Line (Bus Rapid Transit) - J Line (Bus Rapid Transit) - K Line
+(Light Rail)
+
+It is relevant to note that I described New York City's subway system as
+the most extensive transit system in the United States, serving about
+8.6 million residents along 26 subway lines. Los Angeles' system is
+remarkably smaller; while the network extends across several sections of
+the Los Angeles county (which has around 9.7 million residents), it is
+only comprised of 8 rapid transit lines, of which only 2 are heavy rail
+(as opposed to the entire NYC Subway system being heavy rail). This
+creates a stark contrast in the scale of the two systems, as Los Angeles
+is still constrained to largely car-dependent infrastructure, whereas
+New York City is able to support a more extensive rail system. By that
+same token, an extension of any magnitude is likely more consequential
+to the overall system than in New York City, as it is more likely to
+create a new transit market.
+
+When discussing the D Line extension, it is important to note that it is
+not a single line the actual magitude of this addition. The D Line and B
+Line (the only two heavy rail lines in the system) are both considered
+as serving the Wilshire Corridor, a major employment and retail corridor
+in the city that runs east-west through the county, largely through the
+city of Los Angeles. Both lines begin at Los Angeles Union Station and
+initially run down South Hill street in Downtown Los Angeles. After
+Pershing Square, they reach the 7th Street transit hub before aligning
+along Wilshire Boulevard. The B and the D stay together on Wilshire
+until they reach Vermont Avenue, after which the B runs up Vermont, then
+runs westward along Hollywood Boulevard before burrowing up the
+Hollywood Hills and hitting Studio City and North Hollywood. After
+Vermont, the D, up until recently, extended along Wilshire until
+terminating at Western Avenue in Koreatown. The recent extension, opened
+in May 2026, extends the D Line from Western Avenue to Wilshire/La Brea,
+then Wilshire/Fairfax, and finally Wilshire/La Cienega in the
+easternmost portion of Beverly Hills.
+
+Wilshire boulevard is a major east-west artery in Los Angeles, and with
+this being the case, LACMTA has already released articles lauding the
+success of the extension, claiming ``The new D Line stations added 8,000
+-- 10,000 new riders per day'' but also ``The 720 had a 6.5\% decrease
+in year-over-year ridership, largely driven by the expansion of the D
+line which largely follows the same route along Wilshire Boulevard''.
+The 720 that they are referring to is the 720 rapid bus route, which is
+a skip-stop bus route that also runs along Wilshire Boulevard in
+conjunction with the D and with the local 20 bus route. While this claim
+that bus ridership decreased due to the extension is not entirely
+corroborated with the available data, the fact that there exists a bus
+route that is directly competing with the D Line suggests that the
+extension may have had some impact on bus ridership, and that perhaps we
+should take this into account when building the dominant pathway. For
+the New York City case, this specific 7 expansion does not have a direct
+alternative in the form of a bus route as traversing from PABT to Hudson
+Yards would require either two bus transfers.
+
+Furthermore, the D line extends into areas with distinct development
+patterns, residents, and retail environments. This contrasts with the
+Hudson Yards area which was still in a redevelopment period when the 7
+Line extension opened. This suggests that the D Line extension may have
+had a different impact on ridership in the Hudson Yards area than in the
+Wilshire Corridor, and that perhaps we should take this into account
+when building the dominant pathway. Here provides some evidence that
+preexisting demand (existing bus routes, population, employment, etc.)
+may have had a profound impact on ridership in the Wilshire Corridor,
+and that perhaps we should take this into account when building the
+dominant pathway.
+
+In the next three sections, we will build the dominant pathway for each
+case, and then we construct the shared PGM structure that I propose fits
+best for transit expansion analysis.
+
+\subsection{Los Angeles: Demand-First Dominant Pathway}\label{sec-3}
+
+For the Los Angeles D Line Section 1 expansion, the dominant
+hypothesized causal pathway is:
+
+\textbf{Preexisting Demand Base (\(D_0\)) \(\rightarrow\) Established
+Transit Alternative (\(B\)) \(\rightarrow\) Transit Expansion (\(T\))
+\(\rightarrow\) Network Accessibility (\(A\)) \(\rightarrow\) Rail
+Ridership (\(Y\))}
+
+This pathway represents a \textbf{demand-first transit expansion}.
+Unlike a case in which new rail service is introduced to support a
+largely undeveloped area, the D Line extension entered a corridor that
+already contained substantial population, employment, and an established
+transit market. The expansion therefore did not create the underlying
+demand base; rather, it introduced higher-capacity rapid transit into an
+existing market.
+
+The \textbf{Preexisting Demand Base (\(D_0\))} is represented using
+population and employment within the 10-minute walking catchments
+surrounding the three new stations. The \textbf{Established Transit
+Alternative (\(B\))} is a binary indicator identifying the presence of
+continuous transit service along the corridor before rail expansion. For
+Los Angeles, \(B=1\) because the Wilshire corridor was already served by
+continuous bus service prior to the D Line opening. Importantly, \(B\)
+represents the existence of this transit market and is not constructed
+from combined Route 20 and 720 ridership.
+
+The opening of the D Line is represented by \textbf{Transit Expansion
+(\(T\))}, which changes from 0 to 1 beginning in May 2026. The expansion
+then increases integration with the broader Metro rapid-transit network
+through \textbf{Network Accessibility (\(A\))}. This improved rail
+accessibility provides a new travel option for an already established
+corridor and may subsequently affect \textbf{Rail Ridership (\(Y\))}.
+
+The shared PGM also contains pathways through development and direct
+relationships between preexisting demand and ridership. However, these
+are not expected to provide the primary source of short-run variation in
+the Los Angeles case. In particular, no qualifying post-opening
+development completions are observed during the short May--June 2026
+post-treatment period, so the development mediator (\(V\)) remains zero
+throughout the observed Los Angeles series.
+
+\subsubsection{Empirical Implication}\label{empirical-implication}
+
+Because the Los Angeles dataset contains observations both before and
+after the May 2026 opening, the most directly estimable component of
+this pathway is the short-run change in rail ridership following
+treatment. The empirical analysis therefore focuses on the relationship
+between \(T\) and \(Y\) while accounting for the preexisting temporal
+trend in ridership.
+
+The primary Los Angeles estimand is the short-run change in average
+weekday rail ridership associated with the opening of D Line Section 1,
+conditional on the pre-opening ridership trend.
+
+\subsubsection{Los Angeles Interrupted Time-Series
+Model}\label{los-angeles-interrupted-time-series-model}
+
+The observed monthly rail ridership series is modeled as:
+
+\[
+Y_t \sim \text{Normal}(\mu_t,\sigma)
+\]
+
+\[
+\mu_t = \alpha + \beta_{\text{time}}t + \beta_T T_t
+\]
+
+where \(t\) represents the monthly time trend and \(T_t\) indicates
+whether D Line Section 1 is operational. The coefficient \(\beta_T\)
+represents the estimated level change in ridership following the
+opening, conditional on the preexisting linear trend.
+
+\begin{longtable}[]{@{}llllllllllll@{}}
+\toprule\noalign{}
+time & city & line & month\_year & ridership\_raw & Y & D\_population &
+D\_jobs & B & A & T & V \\
+u32 & str & str & str & f64 & f64 & f64 & f64 & i64 & f64 & i64 & i64 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & "LA" & "D Line - Wilshire Corridor" & "2025-05-01" & 63114.0 &
+1794.833333 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 0 & 0 \\
+1 & "LA" & "D Line - Wilshire Corridor" & "2025-06-01" & 57471.0 &
+-3848.166667 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 0 & 0 \\
+2 & "LA" & "D Line - Wilshire Corridor" & "2025-07-01" & 59417.0 &
+-1902.166667 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 0 & 0 \\
+3 & "LA" & "D Line - Wilshire Corridor" & "2025-08-01" & 60170.0 &
+-1149.166667 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 0 & 0 \\
+4 & "LA" & "D Line - Wilshire Corridor" & "2025-09-01" & 62897.0 &
+1577.833333 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 0 & 0 \\
+\ldots{} & \ldots{} & \ldots{} & \ldots{} & \ldots{} & \ldots{} &
+\ldots{} & \ldots{} & \ldots{} & \ldots{} & \ldots{} & \ldots{} \\
+9 & "LA" & "D Line - Wilshire Corridor" & "2026-02-01" & 59563.0 &
+-1756.166667 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 0 & 0 \\
+10 & "LA" & "D Line - Wilshire Corridor" & "2026-03-01" & 63451.0 &
+2131.833333 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 0 & 0 \\
+11 & "LA" & "D Line - Wilshire Corridor" & "2026-04-01" & 64073.0 &
+2753.833333 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 0 & 0 \\
+12 & "LA" & "D Line - Wilshire Corridor" & "2026-05-01" & 69361.0 &
+8041.833333 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 1 & 0 \\
+13 & "LA" & "D Line - Wilshire Corridor" & "2026-06-01" & 71846.0 &
+10526.833333 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 1 & 0 \\
+\end{longtable}
+
+\textsubscript{Source:
+\href{https://agarcia1920.github.io/dsan5650-final-project/index.qmd.html}{Article
+Notebook}}
+
+\begin{longtable}[]{@{}llllllllllllll@{}}
+\toprule\noalign{}
+time & city & line & month\_year & ridership\_raw & Y & D\_population &
+D\_jobs & B & A & T & V & ridership\_std & time\_std \\
+u32 & str & str & str & f64 & f64 & f64 & f64 & i64 & f64 & i64 & i64 &
+f64 & f64 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & "LA" & "D Line - Wilshire Corridor" & "2025-05-01" & 63114.0 &
+1794.833333 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 0 & 0 &
+0.119421 & -1.553797 \\
+1 & "LA" & "D Line - Wilshire Corridor" & "2025-06-01" & 57471.0 &
+-3848.166667 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 0 & 0 &
+-1.318978 & -1.314751 \\
+2 & "LA" & "D Line - Wilshire Corridor" & "2025-07-01" & 59417.0 &
+-1902.166667 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 0 & 0 &
+-0.822944 & -1.075706 \\
+3 & "LA" & "D Line - Wilshire Corridor" & "2025-08-01" & 60170.0 &
+-1149.166667 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 0 & 0 &
+-0.631004 & -0.83666 \\
+4 & "LA" & "D Line - Wilshire Corridor" & "2025-09-01" & 62897.0 &
+1577.833333 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 0 & 0 &
+0.064107 & -0.597614 \\
+\ldots{} & \ldots{} & \ldots{} & \ldots{} & \ldots{} & \ldots{} &
+\ldots{} & \ldots{} & \ldots{} & \ldots{} & \ldots{} & \ldots{} &
+\ldots{} & \ldots{} \\
+9 & "LA" & "D Line - Wilshire Corridor" & "2026-02-01" & 59563.0 &
+-1756.166667 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 0 & 0 &
+-0.785728 & 0.597614 \\
+10 & "LA" & "D Line - Wilshire Corridor" & "2026-03-01" & 63451.0 &
+2131.833333 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 0 & 0 &
+0.205322 & 0.83666 \\
+11 & "LA" & "D Line - Wilshire Corridor" & "2026-04-01" & 64073.0 &
+2753.833333 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 0 & 0 &
+0.363869 & 1.075706 \\
+12 & "LA" & "D Line - Wilshire Corridor" & "2026-05-01" & 69361.0 &
+8041.833333 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 1 & 0 &
+1.711779 & 1.314751 \\
+13 & "LA" & "D Line - Wilshire Corridor" & "2026-06-01" & 71846.0 &
+10526.833333 & 20489.767535 & 31375.114662 & 1 & 0.571429 & 1 & 0 &
+2.345205 & 1.553797 \\
+\end{longtable}
+
+\textsubscript{Source:
+\href{https://agarcia1920.github.io/dsan5650-final-project/index.qmd.html}{Article
+Notebook}}
+
+\begin{verbatim}
+Output()
+\end{verbatim}
+
+\begin{verbatim}
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/cell-4-output-5.png}}
+
+\textsubscript{Source:
+\href{https://agarcia1920.github.io/dsan5650-final-project/index.qmd.html}{Article
+Notebook}}
+
+\begin{longtable}[]{@{}llllllllll@{}}
+\toprule\noalign{}
+& mean & sd & eti89\_lb & eti89\_ub & ess\_bulk & ess\_tail & r\_hat &
+mcse\_mean & mcse\_sd \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+alpha & -0.211 & 0.171 & -0.47 & 0.062 & 5057 & 4735 & 1.00 & 0.0024 &
+0.002 \\
+beta\_time & 0.325 & 0.197 & 0.023 & 0.65 & 4709 & 4478 & 1.00 & 0.0029
+& 0.0024 \\
+beta\_T & 1.52 & 0.51 & 0.67 & 2.3 & 4128 & 4182 & 1.00 & 0.0081 &
+0.0068 \\
+sigma & 0.589 & 0.145 & 0.41 & 0.85 & 4537 & 4621 & 1.00 & 0.0022 &
+0.0024 \\
+\end{longtable}
+
+\textsubscript{Source:
+\href{https://agarcia1920.github.io/dsan5650-final-project/index.qmd.html}{Article
+Notebook}}
+
+The Bayesian interrupted time-series model estimates that the opening of
+D Line Section 1 was associated with an immediate increase of
+approximately 5,900 average weekday rail riders, with an 89\% credible
+interval of roughly 2,500 to 9,000 riders, conditional on the
+pre-opening ridership trend. Because only two post-opening months are
+currently observed, this estimate should be interpreted as evidence of a
+short-run ridership discontinuity rather than a definitive long-run
+treatment effect.
+
+\subsection{New York: Transit Expansion Dominant Pathway}\label{sec-4}
+
+\textsubscript{Source:
+\href{https://agarcia1920.github.io/dsan5650-final-project/index.qmd.html}{Article
+Notebook}}
+
+\begin{longtable}[]{@{}llllllllllll@{}}
+\toprule\noalign{}
+time & city & line & month\_year & ridership\_raw & Y & D\_population &
+D\_jobs & B & A & T & V \\
+u32 & str & str & str & f64 & f64 & f64 & f64 & i64 & f64 & i64 & i64 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & "NYC" & "7 Line - Hudson Yards" & "2015-09-01" & 6884.538462 &
+6884.538462 & 11152.742505 & 14194.627122 & 0 & 0.76 & 1 & 1 \\
+1 & "NYC" & "7 Line - Hudson Yards" & "2015-10-01" & 7974.647059 &
+7974.647059 & 11152.742505 & 14194.627122 & 0 & 0.76 & 1 & 1 \\
+2 & "NYC" & "7 Line - Hudson Yards" & "2015-11-01" & 6468.090909 &
+6468.090909 & 11152.742505 & 14194.627122 & 0 & 0.76 & 1 & 2 \\
+3 & "NYC" & "7 Line - Hudson Yards" & "2015-12-01" & 5896.521739 &
+5896.521739 & 11152.742505 & 14194.627122 & 0 & 0.76 & 1 & 2 \\
+4 & "NYC" & "7 Line - Hudson Yards" & "2016-01-01" & 6613.857143 &
+6613.857143 & 11152.742505 & 14194.627122 & 0 & 0.76 & 1 & 2 \\
+\ldots{} & \ldots{} & \ldots{} & \ldots{} & \ldots{} & \ldots{} &
+\ldots{} & \ldots{} & \ldots{} & \ldots{} & \ldots{} & \ldots{} \\
+47 & "NYC" & "7 Line - Hudson Yards" & "2019-08-01" & 20415.176471 &
+20415.176471 & 11152.742505 & 14194.627122 & 0 & 0.76 & 1 & 43 \\
+48 & "NYC" & "7 Line - Hudson Yards" & "2019-09-01" & 19871.333333 &
+19871.333333 & 11152.742505 & 14194.627122 & 0 & 0.76 & 1 & 44 \\
+49 & "NYC" & "7 Line - Hudson Yards" & "2019-10-01" & 22835.0 & 22835.0
+& 11152.742505 & 14194.627122 & 0 & 0.76 & 1 & 47 \\
+50 & "NYC" & "7 Line - Hudson Yards" & "2019-11-01" & 20620.380952 &
+20620.380952 & 11152.742505 & 14194.627122 & 0 & 0.76 & 1 & 47 \\
+51 & "NYC" & "7 Line - Hudson Yards" & "2019-12-01" & 19762.4 & 19762.4
+& 11152.742505 & 14194.627122 & 0 & 0.76 & 1 & 47 \\
+\end{longtable}
+
+\textsubscript{Source:
+\href{https://agarcia1920.github.io/dsan5650-final-project/index.qmd.html}{Article
+Notebook}}
+
+\textsubscript{Source:
+\href{https://agarcia1920.github.io/dsan5650-final-project/index.qmd.html}{Article
+Notebook}}
+
+\begin{longtable}[]{@{}l@{}}
+\toprule\noalign{}
+corr\_ridership\_V \\
+f64 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.883164 \\
+\end{longtable}
+
+\textsubscript{Source:
+\href{https://agarcia1920.github.io/dsan5650-final-project/index.qmd.html}{Article
+Notebook}}
+
+\begin{longtable}[]{@{}l@{}}
+\toprule\noalign{}
+corr\_time\_V \\
+f64 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.978094 \\
+\end{longtable}
+
+\textsubscript{Source:
+\href{https://agarcia1920.github.io/dsan5650-final-project/index.qmd.html}{Article
+Notebook}}
+
+\textsubscript{Source:
+\href{https://agarcia1920.github.io/dsan5650-final-project/index.qmd.html}{Article
+Notebook}}
+
+\begin{verbatim}
+Output()
+\end{verbatim}
+
+\begin{verbatim}
+\end{verbatim}
+
+\textsubscript{Source:
+\href{https://agarcia1920.github.io/dsan5650-final-project/index.qmd.html}{Article
+Notebook}}
+
+\begin{verbatim}
+Output()
+\end{verbatim}
+
+\begin{verbatim}
+\end{verbatim}
+
+\textsubscript{Source:
+\href{https://agarcia1920.github.io/dsan5650-final-project/index.qmd.html}{Article
+Notebook}}
+
+\begin{longtable}[]{@{}lllllllllll@{}}
+\toprule\noalign{}
+& rank & elpd\_diff & dse & p\_worse & diag\_diff & diag\_elpd & p &
+elpd & se & weight \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Development & 0 & 0.0 & 0.0 & NaN & & & 3.5 & -40.0 & 6.0 & 1.0 \\
+Time & 1 & -9.0 & 3.1 & 1.0 & N \textless{} 100 & & 2.8 & -46.0 & 4.5 &
+0.0 \\
+\end{longtable}
+
+\textsubscript{Source:
+\href{https://agarcia1920.github.io/dsan5650-final-project/index.qmd.html}{Article
+Notebook}}
+
+\begin{longtable}[]{@{}llllllllll@{}}
+\toprule\noalign{}
+& mean & sd & eti89\_lb & eti89\_ub & ess\_bulk & ess\_tail & r\_hat &
+mcse\_mean & mcse\_sd \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+alpha & -0.001 & 0.068 & -0.11 & 0.11 & 7092 & 5595 & 1.00 & 0.00081 &
+0.0006 \\
+beta\_V & 0.88 & 0.069 & 0.77 & 0.99 & 7824 & 5970 & 1.00 & 0.00078 &
+0.00057 \\
+sigma & 0.484 & 0.05 & 0.41 & 0.57 & 6247 & 5586 & 1.00 & 0.00065 &
+0.00052 \\
+\end{longtable}
+
+\textsubscript{Source:
+\href{https://agarcia1920.github.io/dsan5650-final-project/index.qmd.html}{Article
+Notebook}}
+
+\subsection{Final PGM Structure}\label{sec-5}
+
+\subsection{Conclusions}\label{conclusions}
+
+\subsection{References}\label{references}
+
+\textsubscript{Source:
+\href{https://agarcia1920.github.io/dsan5650-final-project/index.qmd.html}{Article
+Notebook}}
+
+
+
+
+\end{document}

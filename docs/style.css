@@ -1,7 +1,4 @@
-@font-face {
-  font-family: "Caslon";
-  src: url("assets/adobe-caslon-pro-4.otf") format("opentype");
-}
+/* Caslon: use system font or _quarto.yml mainfont (no bundled .otf in repo) */
 
 p {
   font-size: 1.1rem;
