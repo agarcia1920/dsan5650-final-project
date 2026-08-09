@@ -1,5 +1,5 @@
 ---
-title: "Ruggedness: The Blessing of Bad Geography in Africa"
+title: "Demand Versus Development: A Causal Comparison of Transit Expansion in New York and Los Angeles"
 subtitle: "DSAN 5650: Causal Inference for Computational Social Science"
 authors:
   - name: Alexander Garcia
@@ -12,31 +12,29 @@ title-block-banner: "#041e42"
 title-block-banner-color: "#e3e3e5"
 jupyter: dsan5650
 abstract: |
-  
+  This project compares two rapid-transit expansions introduced into different urban environments: the 2015 extension of New York City's 7 Line to Hudson Yards and the 2026 opening of Los Angeles Metro's D Line Section 1. I propose a shared probabilistic graphical model linking preexisting demand ($D$), established transit alternatives ($B$), transit expansion ($T$), network accessibility provided by the expansion ($A$), development ($V$), and rail ridership ($Y$), with different dominant pathways across the two cases. For Los Angeles, the demand-first pathway is $D \rightarrow B \rightarrow T \rightarrow A \rightarrow Y$. A Bayesian interrupted time-series model estimates a short-run post-opening increase of about 6,000 average weekday rail riders after accounting for the pre-opening trend, though only two post-treatment months are observed. For Hudson Yards, the expansion-first pathway is $D \rightarrow T \rightarrow A \rightarrow V \rightarrow Y$. Because the New York series begins at opening, a direct treatment effect cannot be estimated; cumulative post-opening development is strongly associated with ridership ($\beta_V \approx 0.88$) and outperforms a time-only model despite near-collinearity with time. The comparison points to a demand-first versus expansion-first distinction: in an established corridor, demand may meet new infrastructure, whereas in a developing district, infrastructure may help enable later demand and development.
 ---
 
 ## Introduction {#sec-1}
 
-Existing literature on transit and the built environment provides a useful foundation for comparing the Wilshire corridor and Hudson Yards. In *Travel Demand and the 3Ds: Density, Diversity, and Design* by Cervero and Kockelman, they examine how neighborhood density, land-use diversity, and street design influence travel behavior. They find that compact, mixed-use, and pedestrian-oriented environments generally reduce automobile travel and increase non-automobile travel. One especially relevant result is that neighborhoods with greater vertical mixing of retail uses and more four-way intersections experienced substantially lower vehicle miles traveled. The authors argue that four-way intersections can encourage walking by creating more crossing and access opportunities. This is particularly relevant to the Wilshire corridor, where dense commercial development and a walkable street grid already existed before the D Line extension opened.
+This project is interested in a pretty simple question: what happens when the same type of transit expansion is introduced into two very different urban environments? In Los Angeles, the D Line extension entered the Wilshire corridor, an area that already had substantial population, employment, commercial activity, and existing bus service. Hudson Yards was different, as the 7 Line extension opened into an area that was still undergoing major redevelopment and had not yet developed the same level of surrounding activity. With this being the case, it makes sense that the two expansions may not follow the same causal pathway to ridership growth. Before building those pathways directly, however, it is useful to look at the existing literature on how transit demand is shaped by density, land use, accessibility, and development.
 
-Ewing and Cervero expand on this relationship in *Travel and the Built Environment*, a synthesis of more than 50 empirical studies examining how land use affects travel behavior. Their review finds that density, diversity, design, and accessibility all contribute to travel behavior, though their individual effects are generally modest. Importantly, these factors can have considerably larger effects when considered together. This supports treating transit demand as the product of several interacting characteristics rather than assuming that population or rail access alone determines ridership.
+Existing literature on transit and the built environment provides a useful foundation for comparing the Wilshire corridor and Hudson Yards. In *Travel Demand and the 3Ds: Density, Diversity, and Design* by Cervero and Kockelman [-@cervero1997threeds], they examine how neighborhood density, land-use diversity, and street design influence travel behavior. They find that compact, mixed-use, and pedestrian-oriented environments generally reduce automobile travel and increase non-automobile travel. One especially relevant result is that neighborhoods with greater vertical mixing of retail uses and more four-way intersections experienced substantially lower vehicle miles traveled. The authors argue that four-way intersections can encourage walking by creating more crossing and access opportunities. This is particularly relevant to the Wilshire corridor, where dense commercial development and a walkable street grid already existed before the D Line extension opened. Ewing and Cervero expand on this relationship in *Travel and the Built Environment* [-@ewing2001built], a synthesis of more than 50 empirical studies examining how land use affects travel behavior. Their review finds that density, diversity, design, and accessibility all contribute to travel behavior, though their individual effects are generally modest. Importantly, these factors can have considerably larger effects when considered together. This supports treating transit demand as the product of several interacting characteristics rather than assuming that population or rail access alone determines ridership.
 
-Pan et al. provide a more direct connection to rail ridership in *What Determines Rail Transit Passenger Volume?* Using Shanghai Metro data, they find that passenger volume is positively associated with employment density and commuting distance, while stations with longer operating histories, transfer connections, and stronger integration with commercial development also tend to attract more riders. These findings are useful for both cases. Wilshire already possessed substantial employment and commercial development before rail service arrived, while Hudson Yards represents a case where many of these ridership-supporting characteristics continued developing after the station opened.
+Pan et al. provide a more direct connection to rail ridership in *What Determines Rail Transit Passenger Volume?* [-@pan2017rail]. Using Shanghai Metro data, they find that passenger volume is positively associated with employment density and commuting distance, while stations with longer operating histories, transfer connections, and stronger integration with commercial development also tend to attract more riders. These findings are useful for both cases. Wilshire already possessed substantial employment and commercial development before rail service arrived, while Hudson Yards represents a case where many of these ridership-supporting characteristics continued developing after the station opened. Tao Li [-@li2020rail] similarly demonstrates that the value of rail accessibility depends heavily on the surrounding urban environment. Examining Beijing, Li finds that consumers are willing to pay significantly more for rail access in heavily congested areas, while rail provides little additional travel advantage in less dense areas. This is especially relevant to Los Angeles, where the D Line extension entered an already congested Wilshire corridor. In this case, the expansion may be understood less as creating a new travel market and more as providing a faster, congestion-independent alternative within an existing one.
 
-Tao Li similarly demonstrates that the value of rail accessibility depends heavily on the surrounding urban environment. Examining Beijing, Li finds that consumers are willing to pay significantly more for rail access in heavily congested areas, while rail provides little additional travel advantage in less dense areas. This is especially relevant to Los Angeles, where the D Line extension entered an already congested Wilshire corridor. In this case, the expansion may be understood less as creating a new travel market and more as providing a faster, congestion-independent alternative within an existing one.
-
-Finally, Cervero’s *Urban Development on Railway-Served Land* examines the reverse relationship: how transit infrastructure can shape later development. Cervero argues that rail improvements increase accessibility and can raise the desirability and value of nearby land, creating pressure for more intensive development. However, he also emphasizes that this process is not automatic and often requires supportive zoning, infrastructure investment, and government involvement. This framework closely reflects Hudson Yards, where the 7 Line extension formed part of a broader redevelopment process rather than simply serving a fully mature preexisting district.
+Finally, Cervero’s *Urban Development on Railway-Served Land* [-@cervero2009railway] examines the reverse relationship: how transit infrastructure can shape later development. Cervero argues that rail improvements increase accessibility and can raise the desirability and value of nearby land, creating pressure for more intensive development. However, he also emphasizes that this process is not automatic and often requires supportive zoning, infrastructure investment, and government involvement. This framework closely reflects Hudson Yards, where the 7 Line extension formed part of a broader redevelopment process rather than simply serving a fully mature preexisting district.
 
 Taken together, these works support the central distinction examined in this project: the Wilshire extension entered a corridor with substantial existing demand and development, while Hudson Yards more closely reflects a case where transit accessibility and surrounding development evolved together over time.
 
 ## Transit Environment Framework {#sec-2}
 
-The goal of this section is to provide clarity on the two transit networks examined in this project, and to outline the factors that influence ridership overall before building the dominant pathway in each case. We begin with New York City, who's mass transit system, run by the Metropolitan Transportation Authority (MTA), is the most extensive in the United States.
+The goal of this section is to provide clarity on the two transit networks examined in this project, and to outline the factors that influence ridership overall before building the dominant pathway in each case. We begin with New York City, whose mass transit system, run by the Metropolitan Transportation Authority (MTA), is the most extensive in the United States.
 Below I provide the current map of rail coverage to provide a baseline for understanding the extent of the MTA's system:
 
-![Current MTA Rail Coverage](images/mta_rail_coverage.png){#fig-1 width="60%"}
+![Current MTA Rail Coverage](images/mta_rail_coverage.png){#fig-1}
 
-Exclusing any commuter rail lines, the MTA's system is comprised of the following 26 subway (heavy rail) lines:
+Excluding any commuter rail lines, the MTA's system is comprised of the following 26 MTA rapid-transit services:
 
 - 1
 
@@ -90,15 +88,15 @@ Exclusing any commuter rail lines, the MTA's system is comprised of the followin
 
 - Z
 
-The line at interest in this project is the 7 Line, a major east-west line that originates in Flushing at Main Street in Queens, and rides along the Roosevelt Avenue corridor until it merges onto Queens Boulevard in Sunnyside, before weaving through Long Island City, crossing the east river, and riding across Manhattan via 41st/42nd Street. For 88 years (1927-2015) the line terminated at the Port Authority Bus Terminal aat 42nd and 8th Avenue in Midtown Manhattan, before an extension in 2015 extended the line to 34th Street and 11th Avenue, at the station we know as Hudson Yards.
+The line of interest in this project is the 7 Line, a major east-west line that originates in Flushing at Main Street in Queens, and rides along the Roosevelt Avenue corridor until it merges onto Queens Boulevard in Sunnyside, before weaving through Long Island City, crossing the East River, and riding across Manhattan via 41st/42nd Street. For 88 years (1927–2015), the line terminated at Times Square–42nd Street in Midtown Manhattan, before the 2015 extension brought the line west and south to 34th Street–Hudson Yards.
 
 This extension was major as it created a transit option for an area at the periphery of Manhattan's urban core, serving existing residents and generating the opportunity for new investment as the area was largely a rail yard prior to redevelopment efforts. As demonstrated in the EDA notebook, Hudson Yards initially struggled to keep up with the ridership numbers along the rest of the line's major hubs, especially when comparing to the opposing terminus of Flushing-Main Street: for example, in December 2015, Hudson Yards averaged 5,897 weekday entries, while Flushing-Main Street averaged 60,014. However, over the next few years, ridership at Hudson Yards grew substantially, reaching 22,835 weekday entries in October 2019, whereas Flushing remained relatively stable at around 60,000 weekday entries in the same period.
 
-At the same time as this expansion in ridership, there were significant changes to the surrounding built environment. The aforementioned redevelopment initiative brought about the construction of new office buildings, residential towers, and retail spaces, as well as the renovation of existing buildings. This was not only a physical transformation of the area, but also a transformation of the social and economic fabric of the neighborhood. High profile projects includes the Vessel and the Shops at Hudson Yards. Taking in all this information gives us a sense of the dominant pathway for ridership growth in the Hudson Yards area: an expansion-first transit expansion. It seems that the expansion of the 7 Line created a new transit market in the Hudson Yards area, which then attracted new development, which then attracted new riders. Let us now turn our attention to the Los Angeles D Line extension, which was the first major rail expansion in the city in over 30 years.
+At the same time as this expansion in ridership, there were significant changes to the surrounding built environment. The aforementioned redevelopment initiative brought about the construction of new office buildings, residential towers, and retail spaces, as well as the renovation of existing buildings. This was not only a physical transformation of the area, but also a transformation of the social and economic fabric of the neighborhood. High-profile projects include the Vessel and the Shops at Hudson Yards. Taking in all this information gives us a sense of the dominant pathway for ridership growth in the Hudson Yards area: an expansion-first pathway. It seems that the expansion of the 7 Line created a new transit market in the Hudson Yards area, which then attracted new development, which then attracted new riders. Let us now turn our attention to the Los Angeles D Line extension, representing a rare expansion of Los Angeles Metro's heavy-rail network.
 
-The Los Angeles County metro system, run by the Los Angeles County Metropolitan Transportation Authority (LACMTA), is rapid transit system that integrates heavy rail, light rail, and largely grade-separated bus rapid transit. Below I provide the current map of rail coverage to provide a baseline for understanding the extent of the LACMTA's system:
+The Los Angeles County Metro system, run by the Los Angeles County Metropolitan Transportation Authority (LACMTA), is a rapid-transit system that integrates heavy rail, light rail, and largely grade-separated bus rapid transit. Below I provide the current map of rail coverage to provide a baseline for understanding the extent of the LACMTA's system:
 
-![Current LACMTA Rail Coverage](images/la_rail_coverage.jpg){#fig-2 width="60%"}
+![Current LACMTA Rail Coverage](images/la_rail_coverage.jpg){#fig-2}
 
 The system is comprised of the following lines, with the rail types being indicated in parentheses:
 
@@ -118,37 +116,33 @@ The system is comprised of the following lines, with the rail types being indica
 
 - K Line (Light Rail)
 
-It is relevant to note that I described New York City's subway system as the most extensive transit system in the United States, serving about 8.6 million residents along 26 subway lines. Los Angeles' system is remarkably smaller; while the network extends across several sections of the Los Angeles county (which has around 9.7 million residents), it is only comprised of 8 rapid transit lines, of which only 2 are heavy rail (as opposed to the entire NYC Subway system being heavy rail). This creates a stark contrast in the scale of the two systems, as Los Angeles is still constrained to largely car-dependent infrastructure, whereas New York City is able to support a more extensive rail system. By that same token, an extension of any magnitude is likely more consequential to the overall system than in New York City, as it is more likely to create a new transit market. 
+It is relevant to note that I described New York City's system as the most extensive transit system in the United States, serving about 8.6 million residents along 26 rapid-transit services. Los Angeles' system is remarkably smaller; while the network extends across several sections of Los Angeles County (which has around 9.7 million residents), it is only comprised of 8 rapid-transit lines, of which only 2 are heavy rail (as opposed to nearly the entire NYC rapid-transit system being heavy rail). This creates a stark contrast in the scale of the two systems, as Los Angeles is still constrained to largely car-dependent infrastructure, whereas New York City is able to support a more extensive rail system. By that same token, an extension of any magnitude is likely more consequential to the overall system than in New York City, as it is more likely to create a new transit market.
 
-When discussing the D Line extension, it is important to note that it is not a single line the actual magitude of this addition. The D Line and B Line (the only two heavy rail lines in the system) are both considered as serving the Wilshire Corridor, a major employment and retail corridor in the city that runs east-west through the county, largely through the city of Los Angeles. Both lines begin at Los Angeles Union Station and initially run down South Hill street in Downtown Los Angeles. After Pershing Square, they reach the 7th Street transit hub before aligning along Wilshire Boulevard. The B and the D stay together on Wilshire until they reach Vermont Avenue, after which the B runs up Vermont, then runs westward along Hollywood Boulevard before burrowing up the Hollywood Hills and hitting Studio City and North Hollywood. After Vermont, the D, up until recently, extended along Wilshire until terminating at Western Avenue in Koreatown. The recent extension, opened in May 2026, extends the D Line from Western Avenue to Wilshire/La Brea, then Wilshire/Fairfax, and finally Wilshire/La Cienega in the easternmost portion of Beverly Hills.
+When discussing the D Line extension, it is important to note the actual magnitude of this addition. The D Line and B Line (the only two heavy rail lines in the system) are both considered as serving the Wilshire Corridor, a major employment and retail corridor in the city that runs east-west through the county, largely through the city of Los Angeles. Both lines begin at Los Angeles Union Station and initially run down South Hill Street in Downtown Los Angeles. After Pershing Square, they reach the 7th Street transit hub before aligning along Wilshire Boulevard. The B and the D stay together on Wilshire until they reach Vermont Avenue, after which the B runs up Vermont, then runs westward along Hollywood Boulevard before burrowing up the Hollywood Hills and hitting Studio City and North Hollywood. After Vermont, the D, up until recently, extended along Wilshire until terminating at Western Avenue in Koreatown. The recent extension, opened in May 2026, extends the D Line from Western Avenue to Wilshire/La Brea, then Wilshire/Fairfax, and finally Wilshire/La Cienega in the easternmost portion of Beverly Hills.
 
-Wilshire boulevard is a major east-west artery in Los Angeles, and with this being the case, LACMTA has already released articles lauding the success of the extension, claiming "The new D Line stations added 8,000 – 10,000 new riders per day" but also "The 720 had a 6.5% decrease in year-over-year ridership, largely driven by the expansion of the D line which largely follows the same route along Wilshire Boulevard". The 720 that they are referring to is the 720 rapid bus route, which is a skip-stop bus route that also runs along Wilshire Boulevard in conjunction with the D and with the local 20 bus route. While this claim that bus ridership decreased due to the extension is not entirely corroborated with the available data, the fact that there exists a bus route that is directly competing with the D Line suggests that the extension may have had some impact on bus ridership, and that perhaps we should take this into account when building the dominant pathway. For the New York City case, this specific 7 expansion does not have a direct alternative in the form of a bus route as traversing from PABT to Hudson Yards would require either two bus transfers.
+Wilshire Boulevard is a major east-west artery in Los Angeles, and with this being the case, LACMTA has already released articles lauding the success of the extension, claiming "The new D Line stations added 8,000 – 10,000 new riders per day" but also "The 720 had a 6.5% decrease in year-over-year ridership, largely driven by the expansion of the D line which largely follows the same route along Wilshire Boulevard" [@lametro2026dline]. The 720 that they are referring to is the 720 rapid bus route, which is a skip-stop bus route that also runs along Wilshire Boulevard in conjunction with the D and with the local 20 bus route. While this claim that bus ridership decreased due to the extension is not entirely corroborated with the available data, the fact that there exists a bus route that is directly competing with the D Line suggests that the extension may have had some impact on bus ridership, and that perhaps we should take this into account when building the dominant pathway. For the New York City case, the 7 Line extension did not have an equivalent continuous preexisting transit service directly paralleling the new corridor to Hudson Yards. That contrast is what motivates treating Los Angeles as $B=1$ and New York as $B=0$.
 
-Furthermore, the D line extends into areas with distinct development patterns, residents, and retail environments. This contrasts with the Hudson Yards area which was still in a redevelopment period when the 7 Line extension opened. This suggests that the D Line extension may have had a different impact on ridership in the Hudson Yards area than in the Wilshire Corridor, and that perhaps we should take this into account when building the dominant pathway. Here provides some evidence that preexisting demand (existing bus routes, population, employment, etc.) may have had a profound impact on ridership in the Wilshire Corridor, and that perhaps we should take this into account when building the dominant pathway.
+Furthermore, the D Line extends into areas with distinct development patterns, residents, and retail environments. This contrasts with the Hudson Yards area, which was still in a redevelopment period when the 7 Line extension opened. This suggests that preexisting demand (existing bus routes, population, employment, and so on) may have had a more central role in the Wilshire Corridor than in Hudson Yards, and that the two expansions may operate through different parts of the same causal system.
 
-In the next three sections, we will build the dominant pathway for each case, and then we construct the shared PGM structure that I propose fits best for transit expansion analysis.
+In the next three sections, we will build the dominant pathway for each case, and then construct the shared PGM structure that I propose fits best for transit expansion analysis.
 
 ## Los Angeles: Demand-First Dominant Pathway {#sec-3}
 
 For the Los Angeles D Line Section 1 expansion, the dominant hypothesized causal pathway is:
 
-**Preexisting Demand Base ($D_0$) $\rightarrow$ Established Transit Alternative ($B$) $\rightarrow$ Transit Expansion ($T$) $\rightarrow$ Network Accessibility ($A$) $\rightarrow$ Rail Ridership ($Y$)**
+**Preexisting Demand Base ($D$) $\rightarrow$ Established Transit Alternative ($B$) $\rightarrow$ Transit Expansion ($T$) $\rightarrow$ Network Accessibility ($A$) $\rightarrow$ Rail Ridership ($Y$)**
 
-This pathway represents a **demand-first transit expansion**. Unlike a case in which new rail service is introduced to support a largely undeveloped area, the D Line extension entered a corridor that already contained substantial population, employment, and an established transit market. The expansion therefore did not create the underlying demand base; rather, it introduced higher-capacity rapid transit into an existing market.
+This pathway represents a **demand-first transit expansion**. Unlike a case in which new rail service is introduced to support a largely undeveloped area, the D Line extension entered a corridor that already contained substantial population, employment, and an established bus corridor. The expansion therefore did not create the underlying demand base; rather, it introduced higher-capacity rapid transit into an existing market.
 
-The **Preexisting Demand Base ($D_0$)** is represented using population and employment within the 10-minute walking catchments surrounding the three new stations. The **Established Transit Alternative ($B$)** is a binary indicator identifying the presence of continuous transit service along the corridor before rail expansion. For Los Angeles, $B=1$ because the Wilshire corridor was already served by continuous bus service prior to the D Line opening. Importantly, $B$ represents the existence of this transit market and is not constructed from combined Route 20 and 720 ridership.
+The **Preexisting Demand Base ($D$)** is represented using population and employment within 10-minute walking catchments surrounding the three new stations. The **Established Transit Alternative ($B$)** is a binary indicator for whether continuous transit service already existed along the corridor before rail expansion. For Los Angeles, $B=1$ because Wilshire already had continuous bus service through Routes 20 and 720. Importantly, $B$ itself is a structural binary variable: it records the presence of that alternative, not the combined ridership of Routes 20 and 720. Route 20/720 ridership is still useful descriptive evidence that Wilshire already had an established transit market, but treating that ridership as $B$ would blur the distinction between an existing transit alternative and the preexisting demand base itself.
 
-The opening of the D Line is represented by **Transit Expansion ($T$)**, which changes from 0 to 1 beginning in May 2026. The expansion then increases integration with the broader Metro rapid-transit network through **Network Accessibility ($A$)**. This improved rail accessibility provides a new travel option for an already established corridor and may subsequently affect **Rail Ridership ($Y$)**.
+The opening of the D Line is represented by **Transit Expansion ($T$)**, which changes from 0 to 1 beginning in May 2026. **Network Accessibility ($A$)** is treated as a post-treatment variable generated by the expansion. Prior to the opening, $A=0$ because the accessibility created by D Line Section 1 did not yet exist. Beginning in May 2026, $A=4/7$, representing the share of other LACMTA rapid-transit services that become reachable from the expansion with no more than one transfer. This matters because accessibility is an explicit mediator between the opening of the expansion and subsequent rail ridership: when $T$ turns on, $A$ turns on with it.
 
-The shared PGM also contains pathways through development and direct relationships between preexisting demand and ridership. However, these are not expected to provide the primary source of short-run variation in the Los Angeles case. In particular, no qualifying post-opening development completions are observed during the short May--June 2026 post-treatment period, so the development mediator ($V$) remains zero throughout the observed Los Angeles series.
+The shared PGM also contains pathways through development and direct relationships between preexisting demand and ridership. However, these are not expected to provide the primary source of short-run variation in the Los Angeles case. In particular, no qualifying post-opening development completions are observed during the short May-June 2026 post-treatment period, so the **development mediator ($V$)** remains zero throughout the observed Los Angeles series. In this case, $V$ measures post-opening qualifying development, not the corridor's older built environment.
 
-### Empirical Implication
-
-Because the Los Angeles dataset contains observations both before and after the May 2026 opening, the most directly estimable component of this pathway is the short-run change in rail ridership following treatment. The empirical analysis therefore focuses on the relationship between $T$ and $Y$ while accounting for the preexisting temporal trend in ridership.
+Because network accessibility changes mechanically with the opening of the extension, $T$ and $A$ cannot be separately identified within the Los Angeles monthly series. The interrupted time-series model therefore estimates the short-run ridership shift associated with the opening of the D Line extension, with the resulting accessibility improvement understood as part of the treatment pathway rather than as an independently estimated coefficient.
 
 The primary Los Angeles estimand is the short-run change in average weekday rail ridership associated with the opening of D Line Section 1, conditional on the pre-opening ridership trend.
-
-### Los Angeles Interrupted Time-Series Model
 
 The observed monthly rail ridership series is modeled as:
 
@@ -160,42 +154,35 @@ $$
 \mu_t = \alpha + \beta_{\text{time}}t + \beta_T T_t
 $$
 
-where $t$ represents the monthly time trend and $T_t$ indicates whether D Line Section 1 is operational. The coefficient $\beta_T$ represents the estimated level change in ridership following the opening, conditional on the preexisting linear trend.
+where $t$ represents the monthly time trend and $T_t$ indicates whether D Line Section 1 is operational. The coefficient $\beta_T$ represents the estimated level change in ridership following the opening, conditional on the preexisting linear trend. Essentially, $\beta_T$ captures the short-run post-opening ridership shift associated with the treatment package as a whole, including the accessibility improvement that arrives with $T$.
+
+Let us begin by isolating the Los Angeles monthly dataset and preparing it for analysis.
 
 ```{python}
+# import libraries
 import polars as pl
-
-monthly = pl.read_csv("data/cleaned/monthly.csv")
-
-# isolate Los Angeles
-la_monthly = monthly.filter(pl.col("city") == "LA").sort("month_year").with_row_index("time")
-
-la_monthly
-```
-
-```{python}
-la_monthly = la_monthly.with_columns(
-    (
-        (pl.col("ridership_raw") - pl.col("ridership_raw").mean())
-        / pl.col("ridership_raw").std()
-    ).alias("ridership_std"),
-
-    (
-        (pl.col("time") - pl.col("time").mean())
-        / pl.col("time").std()
-    ).alias("time_std")
-)
-
-
-la_monthly
-```
-
-```{python}
 import matplotlib.pyplot as plt
 import pymc as pm
 import arviz as az
 import graphviz
 
+monthly = pl.read_csv("data/cleaned/monthly.csv")
+# isolate Los Angeles
+la_monthly = monthly.filter(pl.col("city") == "LA").sort("month_year").with_row_index("time")
+la_monthly
+```
+
+Now we standardize the ridership and time variables.
+```{python}
+la_monthly = la_monthly.with_columns(
+    ((pl.col("ridership_raw") - pl.col("ridership_raw").mean())/ pl.col("ridership_raw").std()).alias("ridership_std"),
+    ((pl.col("time") - pl.col("time").mean())/ pl.col("time").std()).alias("time_std")
+)
+la_monthly
+```
+
+Now we can build the interrupted time-series model in PyMC. Because network accessibility changes mechanically with treatment in the observed Los Angeles series, $A$ is not entered as a separate predictor.
+```{python}
 with pm.Model() as la_model:
 
     alpha = pm.Normal("alpha", mu=0, sigma=1)
@@ -218,19 +205,36 @@ az.plot_trace(la_trace)
 plt.show()
 ```
 
+The trace plots also show that $\beta_T$ remains consistently positive across the posterior draws, while $\beta_{\text{time}}$ is also generally positive. This is consistent with the posterior summary, where the estimated post-opening ridership shift remains above zero after accounting for the underlying time trend. The positive $\beta_{\text{time}}$ coefficient matters here because it tells us that ridership was already moving upward before the opening; the model is not mistaking that pre-opening trend for a treatment effect.
+
 ```{python}
-az.summary(
-    la_trace,
-    var_names=["alpha", "beta_time", "beta_T", "sigma"]
-)
+az.summary(la_trace, var_names=["alpha", "beta_time", "beta_T", "sigma"])
 ```
 
 
-The Bayesian interrupted time-series model estimates that the opening of D Line Section 1 was associated with an immediate increase of approximately 5,900 average weekday rail riders, with an 89% credible interval of roughly 2,500 to 9,000 riders, conditional on the pre-opening ridership trend.
-Because only two post-opening months are currently observed, this estimate should be interpreted as evidence of a short-run ridership discontinuity rather than a definitive long-run treatment effect.
+```{python}
+ridership_sd = la_monthly["ridership_raw"].std()
+beta_T_riders = la_trace.posterior["beta_T"] * ridership_sd
+az.summary(beta_T_riders)
+```
 
+The Bayesian interrupted time-series model estimates that the opening of D Line Section 1 was associated with a short-run level increase of approximately **6,000 average weekday rail riders**, with an 89% credible interval of roughly **2,600 to 9,000 riders**, conditional on the pre-opening linear trend. On the standardized scale, the posterior mean for $\beta_T$ is approximately 1.52, with an 89% credible interval of roughly 0.67 to 2.30. Because only two post-opening months are observed, this estimate should be interpreted as evidence of a short-run ridership discontinuity rather than a definitive long-run causal effect.
 
-## New York: Transit Expansion Dominant Pathway {#sec-4}
+## New York: Expansion-First Dominant Pathway {#sec-4}
+
+For the Hudson Yards 7 Line extension, the dominant hypothesized causal pathway is:
+
+**Preexisting Demand Base ($D$) $\rightarrow$ Transit Expansion ($T$) $\rightarrow$ Network Accessibility ($A$) $\rightarrow$ Development ($V$) $\rightarrow$ Rail Ridership ($Y$)**
+
+This pathway represents an **expansion-first transit intervention**. Unlike the Wilshire corridor, Hudson Yards was still undergoing substantial redevelopment when rail service opened. The 7 Line extension therefore provided rapid-transit accessibility to an area whose built environment and ridership-generating activity continued to develop after the station entered service.
+
+As in Los Angeles, **Transit Expansion ($T$)** represents the opening of the new rail infrastructure and **Network Accessibility ($A$)** represents the accessibility generated by that expansion. However, the New York dataset begins in September 2015, the month in which the Hudson Yards station opened. As a result, $T=1$ throughout the observed New York series, and a direct pre/post $T \rightarrow Y$ effect cannot be estimated. The main difference here is that New York does not give us a before-and-after opening contrast; instead, it gives us variation in what happens after the station is already open.
+
+The New York analysis therefore focuses on **Development ($V$)**, defined as the cumulative number of qualifying development completions occurring on or after the opening month, and on **Rail Ridership ($Y$)** at 34 St-Hudson Yards. This lets us ask whether the post-opening development trajectory lines up with growth in station usage, even if we cannot separately identify every arrow along the red pathway.
+
+The directly observed relationship between development and ridership is strong, but cumulative development also naturally increases over time. For this reason, the analysis compares a Bayesian model using development to predict ridership against a competing model using elapsed time alone. Rather than putting $V$ and time into the same regression and pretending their effects can be cleanly separated, the two models are estimated separately and then compared.
+
+Let's prepare the New York monthly dataset for analysis.
 
 ```{python}
 # isolate New York
@@ -244,6 +248,7 @@ nyc_monthly = (
 nyc_monthly
 ```
 
+Now we standardize the ridership and development variables.
 ```{python} 
 nyc_monthly = nyc_monthly.with_columns(
     (
@@ -258,16 +263,21 @@ nyc_monthly = nyc_monthly.with_columns(
 )
 ```
 
+Now we can calculate the correlation between cumulative post-opening development and Hudson Yards ridership.
 ```{python}
 nyc_monthly.select(pl.corr("ridership_raw", "V").alias("corr_ridership_V"))
 ```
 
+Cumulative post-opening development and Hudson Yards ridership are strongly positively associated, with a correlation of approximately $0.883$. However, this association alone does not establish that development caused the ridership increase.
+
+Now we can calculate the correlation between elapsed time and cumulative development.
 ```{python}
-nyc_monthly.select(
-    pl.corr("time", "V").alias("corr_time_V")
-)
+nyc_monthly.select(pl.corr("time", "V").alias("corr_time_V"))
 ```
 
+The correlation between elapsed time and cumulative development is approximately $0.978$. Essentially, the two variables are nearly moving together across the observed period, which makes it difficult to isolate an independent causal effect of development. Including both as predictors in the same regression would therefore make their independent contributions hard to distinguish. Instead, two competing Bayesian models are estimated: one using cumulative development and one using elapsed time.
+
+Now we can standardize the time variable.
 ```{python}
 nyc_monthly = nyc_monthly.with_columns(
     (
@@ -277,6 +287,7 @@ nyc_monthly = nyc_monthly.with_columns(
 )
 ```
 
+Now we can build the development model in PyMC.
 ```{python}
 with pm.Model() as nyc_development_model:
 
@@ -304,8 +315,14 @@ with pm.Model() as nyc_development_model:
         idata_kwargs={"log_likelihood": True}
     )
 
+az.plot_trace(
+    nyc_development_trace,
+    var_names=["alpha", "beta_V", "sigma"]
+)
+plt.show()
 ```
 
+Now we can build the time-only model in PyMC.
 ```{python}
 with pm.Model() as nyc_time_model:
 
@@ -333,7 +350,14 @@ with pm.Model() as nyc_time_model:
         idata_kwargs={"log_likelihood": True}
     )
 
+az.plot_trace(
+    nyc_time_trace,
+    var_names=["alpha", "beta_time", "sigma"]
+)
+plt.show()
 ```
+
+The trace plots show substantial overlap and stable mixing across the posterior chains. In particular, $\beta_V$ remains consistently positive across the posterior draws, suggesting a stable positive relationship between cumulative post-opening development and Hudson Yards ridership.
 
 ```{python}
 az.compare(
@@ -344,6 +368,8 @@ az.compare(
 )
 ```
 
+The development model performs better than the time-only model in leave-one-out predictive comparison. This suggests that the changes around Hudson Yards line up more closely with the development trajectory than with the passage of time alone. This does not mean that development is independently causing the ridership increase, especially because development and time are almost perfectly correlated. The more careful interpretation is that development provides a better predictive description of the post-opening ridership trajectory than a simple linear time trend.
+
 ```{python}
 az.summary(
     nyc_development_trace,
@@ -352,10 +378,72 @@ az.summary(
 
 ```
 
+The posterior mean for $\beta_V$ is approximately **0.88**, with an 89% credible interval of approximately **0.77 to 0.99**. Because both development and ridership are standardized, this indicates that a one-standard-deviation increase in cumulative post-opening development is associated with approximately a 0.88-standard-deviation increase in Hudson Yards ridership.
+
+This result provides evidence that development closely tracks the post-opening ridership trajectory. However, because cumulative development and elapsed time are extremely highly correlated, $\beta_V$ should not be interpreted as a clean causal effect of development on ridership. Rather, it is consistent with the hypothesized expansion-first pathway in which transit accessibility and subsequent development evolve alongside increasing station usage.
+
 ## Final PGM Structure {#sec-5}
+
+The Los Angeles and New York analyses can now be placed within a single shared probabilistic graphical model. For this project, the proposed structure contains six primary variables:
+
+- **$D$** = Preexisting Demand Base
+- **$B$** = Established Transit Alternative
+- **$T$** = Transit Expansion
+- **$A$** = Network Accessibility
+- **$V$** = Development
+- **$Y$** = Rail Ridership
+
+![Final PGM Structure](images/final_dag.png){#fig-3}
+
+In Figure @fig-3, blue arrows identify the dominant Los Angeles pathway, red arrows identify the dominant New York pathway, and purple arrows represent relationships shared across the broader causal structure. Importantly, this is one shared PGM rather than two separate DAGs. The cases simply emphasize different routes through the same causal system.
+
+This figure is a model of how transit expansion, demand, accessibility, and development can generate ridership. It is not a claim that every edge has been independently estimated. The complete shared structure still includes the directed relationships $D \rightarrow B$, $D \rightarrow T$, $D \rightarrow Y$, $B \rightarrow T$, $B \rightarrow Y$, $T \rightarrow A$, $A \rightarrow V$, $A \rightarrow Y$, and $V \rightarrow Y$. Some of those arrows matter more in one case than the other, but they remain part of the same underlying story.
+
+Transit infrastructure is not randomly assigned. Places with existing population, employment, or established transit demand may both be more likely to receive new infrastructure and more likely to have high ridership. This creates important backdoor paths such as:
+
+$$
+T \leftarrow D \rightarrow Y
+$$
+
+and
+
+$$
+T \leftarrow B \rightarrow Y.
+$$
+
+In other words, if we simply compared areas with and without expansion, we might mistake preexisting demand conditions for effects of the expansion itself. The PGM makes those confounding routes explicit even when a given empirical model cannot block every one of them perfectly.
+
+The two cases emphasize different dominant pathways through this shared system. For Los Angeles, the blue pathway is:
+
+$$
+D \rightarrow B \rightarrow T \rightarrow A \rightarrow Y.
+$$
+
+Wilshire already contained population, employment, commercial activity, and continuous bus service before D Line Section 1 opened. Because the Los Angeles series includes both pre- and post-treatment months, the Bayesian interrupted time-series model can estimate a short-run opening discontinuity. That estimate, roughly 6,000 additional average weekday riders after accounting for the pre-opening trend, is consistent with a demand-first expansion in which higher-capacity rail enters an established travel market.
+
+For New York, the red pathway is:
+
+$$
+D \rightarrow T \rightarrow A \rightarrow V \rightarrow Y.
+$$
+
+Because the Hudson Yards dataset begins when the extension opens, a direct treatment effect cannot be estimated. Instead, the analysis examines post-opening development and ridership. Cumulative development strongly tracks station ridership and provides a better predictive description than elapsed time alone, which is consistent with an expansion-first process in which new accessibility accompanies continued development of the surrounding area.
+
+This also explains why the empirical models differ even though the PGM is shared. Los Angeles contains pre- and post-treatment observations, so it can speak to a short-run opening shift. New York starts at treatment, so it instead provides variation in post-opening development and ridership. In both cases, the regression specification is narrower than the full PGM: the models estimate the portions of the shared causal structure for which meaningful temporal variation exists.
+
+Importantly, calling one pathway “dominant” does not mean that the other arrows are absent. The blue pathway does not erase development from Los Angeles in principle, and the red pathway does not erase preexisting demand from New York. What changes is which part of the system is most visible in the available data and most central to the interpretation of each case.
 
 ## Conclusions
 
+This project compared two major rapid-transit expansions that entered very different urban environments: the 2015 extension of New York City's 7 Line to Hudson Yards and the 2026 opening of Los Angeles Metro's D Line Section 1. The central claim is not that the two expansions are unrelated, but that they can be understood as different dominant routes through the same broad transit-expansion causal system.
+
+In Los Angeles, the D Line entered an established Wilshire transit market already supported by population, employment, and continuous bus service. The Bayesian interrupted time-series model estimates a short-run level increase of approximately **6,000 average weekday rail riders**, with an 89% credible interval of approximately **2,600 to 9,000 riders**, after accounting for the pre-opening linear trend. This pattern is consistent with demand meeting infrastructure: riders appear to have been ready for the expansion, and the short-run ridership discontinuity lines up with that demand-first story.
+
+Hudson Yards presents a different pattern. Because the available ridership series begins with the opening of the extension, a direct treatment effect cannot be identified. Instead, cumulative post-opening development is strongly associated with station ridership, with a standardized posterior coefficient of approximately **0.88** and an 89% credible interval of **0.77 to 0.99**. The development model also performs better than a time-only model. Because development and elapsed time are highly correlated, this does not establish an independent causal effect of development. What it does suggest is that infrastructure may help enable future demand and development, with ridership growing alongside that longer post-opening process.
+
+Several limitations remain. The Los Angeles post-treatment period contains only two months of observations. The New York analysis cannot observe Hudson Yards ridership before treatment. Cumulative development and time are difficult to separate empirically in New York. And the accessibility measure simplifies a complex transit network into the share of services reachable with at most one transfer. These constraints do not invalidate the comparison, but they do mean the results should be read as carefully bounded evidence rather than as complete causal identification of every arrow in the PGM.
+
+Rather than asking whether rail expansion “works” in one universal way, this comparison suggests that we should ask what kind of urban environment the expansion is entering and which part of the causal system is most likely to matter there.
 
 ## References
 

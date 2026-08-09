@@ -11,3 +11,9 @@ plotly
 graphviz
 ipykernel
 jupyter
+geopandas
+networkx
+osmnx
+scikit-learn
+shapely
+requests

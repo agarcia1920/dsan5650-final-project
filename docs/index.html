@@ -8,7 +8,7 @@
 
 <meta name="dcterms.date" content="2026-08-10">
 
-<title>Ruggedness: The Blessing of Bad Geography in Africa</title>
+<title>Demand Versus Development: A Causal Comparison of Transit Expansion in New York and Los Angeles</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -59,6 +59,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -77,7 +78,7 @@ div.csl-indent {
 }</style>
 
 
-<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script><script src="index_files/libs/clipboard/clipboard.min.js"></script>
 <script src="index_files/libs/quarto-html/quarto.js"></script>
 <script src="index_files/libs/quarto-html/popper.min.js"></script>
 <script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
@@ -104,6 +105,10 @@ div.csl-indent {
 background: #041e42;
       }
 </style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<script src="https://unpkg.com/@jupyter-widgets/html-manager@*/dist/embed-amd.js" crossorigin="anonymous"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -143,7 +148,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-body">
-      <h1 class="title">Ruggedness: The Blessing of Bad Geography in Africa</h1>
+      <h1 class="title">Demand Versus Development: A Causal Comparison of Transit Expansion in New York and Los Angeles</h1>
             <p class="subtitle lead">DSAN 5650: Causal Inference for Computational Social Science</p>
                       </div>
   </div>
@@ -175,6 +180,12 @@ window.Quarto = {
       
     </div>
     
+  <div>
+    <div class="abstract">
+      <div class="block-title">Abstract</div>
+      <p>This project compares two rapid-transit expansions introduced into different urban environments: the 2015 extension of New York City’s 7 Line to Hudson Yards and the 2026 opening of Los Angeles Metro’s D Line Section 1. I propose a shared probabilistic graphical model linking preexisting demand (<span class="math inline">\(D\)</span>), established transit alternatives (<span class="math inline">\(B\)</span>), transit expansion (<span class="math inline">\(T\)</span>), network accessibility provided by the expansion (<span class="math inline">\(A\)</span>), development (<span class="math inline">\(V\)</span>), and rail ridership (<span class="math inline">\(Y\)</span>), with different dominant pathways across the two cases. For Los Angeles, the demand-first pathway is <span class="math inline">\(D \rightarrow B \rightarrow T \rightarrow A \rightarrow Y\)</span>. A Bayesian interrupted time-series model estimates a short-run post-opening increase of about 6,000 average weekday rail riders after accounting for the pre-opening trend, though only two post-treatment months are observed. For Hudson Yards, the expansion-first pathway is <span class="math inline">\(D \rightarrow T \rightarrow A \rightarrow V \rightarrow Y\)</span>. Because the New York series begins at opening, a direct treatment effect cannot be estimated; cumulative post-opening development is strongly associated with ridership (<span class="math inline">\(\beta_V \approx 0.88\)</span>) and outperforms a time-only model despite near-collinearity with time. The comparison points to a demand-first versus expansion-first distinction: in an established corridor, demand may meet new infrastructure, whereas in a developing district, infrastructure may help enable later demand and development.</p>
+    </div>
+  </div>
   
   </header><div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
 <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
@@ -184,12 +195,8 @@ window.Quarto = {
   <ul>
   <li><a href="#sec-1" id="toc-sec-1" class="nav-link active" data-scroll-target="#sec-1"><span class="header-section-number">1</span> Introduction</a></li>
   <li><a href="#sec-2" id="toc-sec-2" class="nav-link" data-scroll-target="#sec-2"><span class="header-section-number">2</span> Transit Environment Framework</a></li>
-  <li><a href="#sec-3" id="toc-sec-3" class="nav-link" data-scroll-target="#sec-3"><span class="header-section-number">3</span> Los Angeles: Demand-First Dominant Pathway</a>
-  <ul class="collapse">
-  <li><a href="#empirical-implication" id="toc-empirical-implication" class="nav-link" data-scroll-target="#empirical-implication"><span class="header-section-number">3.1</span> Empirical Implication</a></li>
-  <li><a href="#los-angeles-interrupted-time-series-model" id="toc-los-angeles-interrupted-time-series-model" class="nav-link" data-scroll-target="#los-angeles-interrupted-time-series-model"><span class="header-section-number">3.2</span> Los Angeles Interrupted Time-Series Model</a></li>
-  </ul></li>
-  <li><a href="#sec-4" id="toc-sec-4" class="nav-link" data-scroll-target="#sec-4"><span class="header-section-number">4</span> New York: Transit Expansion Dominant Pathway</a></li>
+  <li><a href="#sec-3" id="toc-sec-3" class="nav-link" data-scroll-target="#sec-3"><span class="header-section-number">3</span> Los Angeles: Demand-First Dominant Pathway</a></li>
+  <li><a href="#sec-4" id="toc-sec-4" class="nav-link" data-scroll-target="#sec-4"><span class="header-section-number">4</span> New York: Expansion-First Dominant Pathway</a></li>
   <li><a href="#sec-5" id="toc-sec-5" class="nav-link" data-scroll-target="#sec-5"><span class="header-section-number">5</span> Final PGM Structure</a></li>
   <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions"><span class="header-section-number">6</span> Conclusions</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references"><span class="header-section-number">7</span> References</a></li>
@@ -204,63 +211,95 @@ window.Quarto = {
 
 <section id="sec-1" class="level2" data-number="1">
 <h2 data-number="1" class="anchored" data-anchor-id="sec-1"><span class="header-section-number">1</span> Introduction</h2>
-<p>Existing literature on transit and the built environment provides a useful foundation for comparing the Wilshire corridor and Hudson Yards. In <em>Travel Demand and the 3Ds: Density, Diversity, and Design</em> by Cervero and Kockelman, they examine how neighborhood density, land-use diversity, and street design influence travel behavior. They find that compact, mixed-use, and pedestrian-oriented environments generally reduce automobile travel and increase non-automobile travel. One especially relevant result is that neighborhoods with greater vertical mixing of retail uses and more four-way intersections experienced substantially lower vehicle miles traveled. The authors argue that four-way intersections can encourage walking by creating more crossing and access opportunities. This is particularly relevant to the Wilshire corridor, where dense commercial development and a walkable street grid already existed before the D Line extension opened.</p>
-<p>Ewing and Cervero expand on this relationship in <em>Travel and the Built Environment</em>, a synthesis of more than 50 empirical studies examining how land use affects travel behavior. Their review finds that density, diversity, design, and accessibility all contribute to travel behavior, though their individual effects are generally modest. Importantly, these factors can have considerably larger effects when considered together. This supports treating transit demand as the product of several interacting characteristics rather than assuming that population or rail access alone determines ridership.</p>
-<p>Pan et al.&nbsp;provide a more direct connection to rail ridership in <em>What Determines Rail Transit Passenger Volume?</em> Using Shanghai Metro data, they find that passenger volume is positively associated with employment density and commuting distance, while stations with longer operating histories, transfer connections, and stronger integration with commercial development also tend to attract more riders. These findings are useful for both cases. Wilshire already possessed substantial employment and commercial development before rail service arrived, while Hudson Yards represents a case where many of these ridership-supporting characteristics continued developing after the station opened.</p>
-<p>Tao Li similarly demonstrates that the value of rail accessibility depends heavily on the surrounding urban environment. Examining Beijing, Li finds that consumers are willing to pay significantly more for rail access in heavily congested areas, while rail provides little additional travel advantage in less dense areas. This is especially relevant to Los Angeles, where the D Line extension entered an already congested Wilshire corridor. In this case, the expansion may be understood less as creating a new travel market and more as providing a faster, congestion-independent alternative within an existing one.</p>
-<p>Finally, Cervero’s <em>Urban Development on Railway-Served Land</em> examines the reverse relationship: how transit infrastructure can shape later development. Cervero argues that rail improvements increase accessibility and can raise the desirability and value of nearby land, creating pressure for more intensive development. However, he also emphasizes that this process is not automatic and often requires supportive zoning, infrastructure investment, and government involvement. This framework closely reflects Hudson Yards, where the 7 Line extension formed part of a broader redevelopment process rather than simply serving a fully mature preexisting district.</p>
+<p>This project is interested in a pretty simple question: what happens when the same type of transit expansion is introduced into two very different urban environments? In Los Angeles, the D Line extension entered the Wilshire corridor, an area that already had substantial population, employment, commercial activity, and existing bus service. Hudson Yards was different, as the 7 Line extension opened into an area that was still undergoing major redevelopment and had not yet developed the same level of surrounding activity. With this being the case, it makes sense that the two expansions may not follow the same causal pathway to ridership growth. Before building those pathways directly, however, it is useful to look at the existing literature on how transit demand is shaped by density, land use, accessibility, and development.</p>
+<p>Existing literature on transit and the built environment provides a useful foundation for comparing the Wilshire corridor and Hudson Yards. In <em>Travel Demand and the 3Ds: Density, Diversity, and Design</em> by Cervero and Kockelman <span class="citation" data-cites="cervero1997threeds">(<a href="#ref-cervero1997threeds" role="doc-biblioref">1997</a>)</span>, they examine how neighborhood density, land-use diversity, and street design influence travel behavior. They find that compact, mixed-use, and pedestrian-oriented environments generally reduce automobile travel and increase non-automobile travel. One especially relevant result is that neighborhoods with greater vertical mixing of retail uses and more four-way intersections experienced substantially lower vehicle miles traveled. The authors argue that four-way intersections can encourage walking by creating more crossing and access opportunities. This is particularly relevant to the Wilshire corridor, where dense commercial development and a walkable street grid already existed before the D Line extension opened. Ewing and Cervero expand on this relationship in <em>Travel and the Built Environment</em> <span class="citation" data-cites="ewing2001built">(<a href="#ref-ewing2001built" role="doc-biblioref">2001</a>)</span>, a synthesis of more than 50 empirical studies examining how land use affects travel behavior. Their review finds that density, diversity, design, and accessibility all contribute to travel behavior, though their individual effects are generally modest. Importantly, these factors can have considerably larger effects when considered together. This supports treating transit demand as the product of several interacting characteristics rather than assuming that population or rail access alone determines ridership.</p>
+<p>Pan et al.&nbsp;provide a more direct connection to rail ridership in <em>What Determines Rail Transit Passenger Volume?</em> <span class="citation" data-cites="pan2017rail">(<a href="#ref-pan2017rail" role="doc-biblioref">2017</a>)</span>. Using Shanghai Metro data, they find that passenger volume is positively associated with employment density and commuting distance, while stations with longer operating histories, transfer connections, and stronger integration with commercial development also tend to attract more riders. These findings are useful for both cases. Wilshire already possessed substantial employment and commercial development before rail service arrived, while Hudson Yards represents a case where many of these ridership-supporting characteristics continued developing after the station opened. Tao Li <span class="citation" data-cites="li2020rail">(<a href="#ref-li2020rail" role="doc-biblioref">2020</a>)</span> similarly demonstrates that the value of rail accessibility depends heavily on the surrounding urban environment. Examining Beijing, Li finds that consumers are willing to pay significantly more for rail access in heavily congested areas, while rail provides little additional travel advantage in less dense areas. This is especially relevant to Los Angeles, where the D Line extension entered an already congested Wilshire corridor. In this case, the expansion may be understood less as creating a new travel market and more as providing a faster, congestion-independent alternative within an existing one.</p>
+<p>Finally, Cervero’s <em>Urban Development on Railway-Served Land</em> <span class="citation" data-cites="cervero2009railway">(<a href="#ref-cervero2009railway" role="doc-biblioref">2009</a>)</span> examines the reverse relationship: how transit infrastructure can shape later development. Cervero argues that rail improvements increase accessibility and can raise the desirability and value of nearby land, creating pressure for more intensive development. However, he also emphasizes that this process is not automatic and often requires supportive zoning, infrastructure investment, and government involvement. This framework closely reflects Hudson Yards, where the 7 Line extension formed part of a broader redevelopment process rather than simply serving a fully mature preexisting district.</p>
 <p>Taken together, these works support the central distinction examined in this project: the Wilshire extension entered a corridor with substantial existing demand and development, while Hudson Yards more closely reflects a case where transit accessibility and surrounding development evolved together over time.</p>
 </section>
 <section id="sec-2" class="level2" data-number="2">
 <h2 data-number="2" class="anchored" data-anchor-id="sec-2"><span class="header-section-number">2</span> Transit Environment Framework</h2>
-<p>The goal of this section is to provide clarity on the two transit networks examined in this project, and to outline the factors that influence ridership overall before building the dominant pathway in each case. We begin with New York City, who’s mass transit system, run by the Metropolitan Transportation Authority (MTA), is the most extensive in the United States. Below I provide the current map of rail coverage to provide a baseline for understanding the extent of the MTA’s system:</p>
+<p>The goal of this section is to provide clarity on the two transit networks examined in this project, and to outline the factors that influence ridership overall before building the dominant pathway in each case. We begin with New York City, whose mass transit system, run by the Metropolitan Transportation Authority (MTA), is the most extensive in the United States. Below I provide the current map of rail coverage to provide a baseline for understanding the extent of the MTA’s system:</p>
 <div id="fig-1" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/mta_rail_coverage.png" class="img-fluid figure-img" style="width:60.0%">
+<img src="images/mta_rail_coverage.png" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;1: Current MTA Rail Coverage
 </figcaption>
 </figure>
 </div>
-<p>Exclusing any commuter rail lines, the MTA’s system is comprised of the following 26 subway (heavy rail) lines: - 1 - 2 - 3 - 4 - 5 - 6 - 7 - A - B - C - D - E - F - G - J - L - M - N - Q - R - S (42nd Street Shuttle) - S (Franklin Avenue Shuttle) - S (Rockaway Shuttle) - SIR (Staten Island Railway) - W - Z</p>
-<p>The line at interest in this project is the 7 Line, a major east-west line that originates in Flushing at Main Street in Queens, and rides along the Roosevelt Avenue corridor until it merges onto Queens Boulevard in Sunnyside, before weaving through Long Island City, crossing the east river, and riding across Manhattan via 41st/42nd Street. For 88 years (1927-2015) the line terminated at the Port Authority Bus Terminal aat 42nd and 8th Avenue in Midtown Manhattan, before an extension in 2015 extended the line to 34th Street and 11th Avenue, at the station we know as Hudson Yards.</p>
+<p>Excluding any commuter rail lines, the MTA’s system is comprised of the following 26 MTA rapid-transit services:</p>
+<ul>
+<li><p>1</p></li>
+<li><p>2</p></li>
+<li><p>3</p></li>
+<li><p>4</p></li>
+<li><p>5</p></li>
+<li><p>6</p></li>
+<li><p>7</p></li>
+<li><p>A</p></li>
+<li><p>B</p></li>
+<li><p>C</p></li>
+<li><p>D</p></li>
+<li><p>E</p></li>
+<li><p>F</p></li>
+<li><p>G</p></li>
+<li><p>J</p></li>
+<li><p>L</p></li>
+<li><p>M</p></li>
+<li><p>N</p></li>
+<li><p>Q</p></li>
+<li><p>R</p></li>
+<li><p>S (42nd Street Shuttle)</p></li>
+<li><p>S (Franklin Avenue Shuttle)</p></li>
+<li><p>S (Rockaway Shuttle)</p></li>
+<li><p>SIR (Staten Island Railway)</p></li>
+<li><p>W</p></li>
+<li><p>Z</p></li>
+</ul>
+<p>The line of interest in this project is the 7 Line, a major east-west line that originates in Flushing at Main Street in Queens, and rides along the Roosevelt Avenue corridor until it merges onto Queens Boulevard in Sunnyside, before weaving through Long Island City, crossing the East River, and riding across Manhattan via 41st/42nd Street. For 88 years (1927–2015), the line terminated at Times Square–42nd Street in Midtown Manhattan, before the 2015 extension brought the line west and south to 34th Street–Hudson Yards.</p>
 <p>This extension was major as it created a transit option for an area at the periphery of Manhattan’s urban core, serving existing residents and generating the opportunity for new investment as the area was largely a rail yard prior to redevelopment efforts. As demonstrated in the EDA notebook, Hudson Yards initially struggled to keep up with the ridership numbers along the rest of the line’s major hubs, especially when comparing to the opposing terminus of Flushing-Main Street: for example, in December 2015, Hudson Yards averaged 5,897 weekday entries, while Flushing-Main Street averaged 60,014. However, over the next few years, ridership at Hudson Yards grew substantially, reaching 22,835 weekday entries in October 2019, whereas Flushing remained relatively stable at around 60,000 weekday entries in the same period.</p>
-<p>At the same time as this expansion in ridership, there were significant changes to the surrounding built environment. The aforementioned redevelopment initiative brought about the construction of new office buildings, residential towers, and retail spaces, as well as the renovation of existing buildings. This was not only a physical transformation of the area, but also a transformation of the social and economic fabric of the neighborhood. High profile projects includes the Vessel and the Shops at Hudson Yards. Taking in all this information gives us a sense of the dominant pathway for ridership growth in the Hudson Yards area: an expansion-first transit expansion. It seems that the expansion of the 7 Line created a new transit market in the Hudson Yards area, which then attracted new development, which then attracted new riders. Let us now turn our attention to the Los Angeles D Line extension, which was the first major rail expansion in the city in over 30 years.</p>
-<p>The Los Angeles County metro system, run by the Los Angeles County Metropolitan Transportation Authority (LACMTA), is rapid transit system that integrates heavy rail, light rail, and largely grade-separated bus rapid transit. Below I provide the current map of rail coverage to provide a baseline for understanding the extent of the LACMTA’s system:</p>
+<p>At the same time as this expansion in ridership, there were significant changes to the surrounding built environment. The aforementioned redevelopment initiative brought about the construction of new office buildings, residential towers, and retail spaces, as well as the renovation of existing buildings. This was not only a physical transformation of the area, but also a transformation of the social and economic fabric of the neighborhood. High-profile projects include the Vessel and the Shops at Hudson Yards. Taking in all this information gives us a sense of the dominant pathway for ridership growth in the Hudson Yards area: an expansion-first pathway. It seems that the expansion of the 7 Line created a new transit market in the Hudson Yards area, which then attracted new development, which then attracted new riders. Let us now turn our attention to the Los Angeles D Line extension, representing a rare expansion of Los Angeles Metro’s heavy-rail network.</p>
+<p>The Los Angeles County Metro system, run by the Los Angeles County Metropolitan Transportation Authority (LACMTA), is a rapid-transit system that integrates heavy rail, light rail, and largely grade-separated bus rapid transit. Below I provide the current map of rail coverage to provide a baseline for understanding the extent of the LACMTA’s system:</p>
 <div id="fig-2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="images/la_rail_coverage.jpg" class="img-fluid figure-img" style="width:60.0%">
+<img src="images/la_rail_coverage.jpg" class="img-fluid figure-img">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure&nbsp;2: Current LACMTA Rail Coverage
 </figcaption>
 </figure>
 </div>
-<p>The system is comprised of the following lines, with the rail types being indicated in parentheses: - A Line (Light Rail) - B Line (Heavy Rail) - C Line (Light Rail) - D Line (Heavy Rail) - E Line (Light Rail) - G Line (Bus Rapid Transit) - J Line (Bus Rapid Transit) - K Line (Light Rail)</p>
-<p>It is relevant to note that I described New York City’s subway system as the most extensive transit system in the United States, serving about 8.6 million residents along 26 subway lines. Los Angeles’ system is remarkably smaller; while the network extends across several sections of the Los Angeles county (which has around 9.7 million residents), it is only comprised of 8 rapid transit lines, of which only 2 are heavy rail (as opposed to the entire NYC Subway system being heavy rail). This creates a stark contrast in the scale of the two systems, as Los Angeles is still constrained to largely car-dependent infrastructure, whereas New York City is able to support a more extensive rail system. By that same token, an extension of any magnitude is likely more consequential to the overall system than in New York City, as it is more likely to create a new transit market.</p>
-<p>When discussing the D Line extension, it is important to note that it is not a single line the actual magitude of this addition. The D Line and B Line (the only two heavy rail lines in the system) are both considered as serving the Wilshire Corridor, a major employment and retail corridor in the city that runs east-west through the county, largely through the city of Los Angeles. Both lines begin at Los Angeles Union Station and initially run down South Hill street in Downtown Los Angeles. After Pershing Square, they reach the 7th Street transit hub before aligning along Wilshire Boulevard. The B and the D stay together on Wilshire until they reach Vermont Avenue, after which the B runs up Vermont, then runs westward along Hollywood Boulevard before burrowing up the Hollywood Hills and hitting Studio City and North Hollywood. After Vermont, the D, up until recently, extended along Wilshire until terminating at Western Avenue in Koreatown. The recent extension, opened in May 2026, extends the D Line from Western Avenue to Wilshire/La Brea, then Wilshire/Fairfax, and finally Wilshire/La Cienega in the easternmost portion of Beverly Hills.</p>
-<p>Wilshire boulevard is a major east-west artery in Los Angeles, and with this being the case, LACMTA has already released articles lauding the success of the extension, claiming “The new D Line stations added 8,000 – 10,000 new riders per day” but also “The 720 had a 6.5% decrease in year-over-year ridership, largely driven by the expansion of the D line which largely follows the same route along Wilshire Boulevard”. The 720 that they are referring to is the 720 rapid bus route, which is a skip-stop bus route that also runs along Wilshire Boulevard in conjunction with the D and with the local 20 bus route. While this claim that bus ridership decreased due to the extension is not entirely corroborated with the available data, the fact that there exists a bus route that is directly competing with the D Line suggests that the extension may have had some impact on bus ridership, and that perhaps we should take this into account when building the dominant pathway. For the New York City case, this specific 7 expansion does not have a direct alternative in the form of a bus route as traversing from PABT to Hudson Yards would require either two bus transfers.</p>
-<p>Furthermore, the D line extends into areas with distinct development patterns, residents, and retail environments. This contrasts with the Hudson Yards area which was still in a redevelopment period when the 7 Line extension opened. This suggests that the D Line extension may have had a different impact on ridership in the Hudson Yards area than in the Wilshire Corridor, and that perhaps we should take this into account when building the dominant pathway. Here provides some evidence that preexisting demand (existing bus routes, population, employment, etc.) may have had a profound impact on ridership in the Wilshire Corridor, and that perhaps we should take this into account when building the dominant pathway.</p>
-<p>In the next three sections, we will build the dominant pathway for each case, and then we construct the shared PGM structure that I propose fits best for transit expansion analysis.</p>
+<p>The system is comprised of the following lines, with the rail types being indicated in parentheses:</p>
+<ul>
+<li><p>A Line (Light Rail)</p></li>
+<li><p>B Line (Heavy Rail)</p></li>
+<li><p>C Line (Light Rail)</p></li>
+<li><p>D Line (Heavy Rail)</p></li>
+<li><p>E Line (Light Rail)</p></li>
+<li><p>G Line (Bus Rapid Transit)</p></li>
+<li><p>J Line (Bus Rapid Transit)</p></li>
+<li><p>K Line (Light Rail)</p></li>
+</ul>
+<p>It is relevant to note that I described New York City’s system as the most extensive transit system in the United States, serving about 8.6 million residents along 26 rapid-transit services. Los Angeles’ system is remarkably smaller; while the network extends across several sections of Los Angeles County (which has around 9.7 million residents), it is only comprised of 8 rapid-transit lines, of which only 2 are heavy rail (as opposed to nearly the entire NYC rapid-transit system being heavy rail). This creates a stark contrast in the scale of the two systems, as Los Angeles is still constrained to largely car-dependent infrastructure, whereas New York City is able to support a more extensive rail system. By that same token, an extension of any magnitude is likely more consequential to the overall system than in New York City, as it is more likely to create a new transit market.</p>
+<p>When discussing the D Line extension, it is important to note the actual magnitude of this addition. The D Line and B Line (the only two heavy rail lines in the system) are both considered as serving the Wilshire Corridor, a major employment and retail corridor in the city that runs east-west through the county, largely through the city of Los Angeles. Both lines begin at Los Angeles Union Station and initially run down South Hill Street in Downtown Los Angeles. After Pershing Square, they reach the 7th Street transit hub before aligning along Wilshire Boulevard. The B and the D stay together on Wilshire until they reach Vermont Avenue, after which the B runs up Vermont, then runs westward along Hollywood Boulevard before burrowing up the Hollywood Hills and hitting Studio City and North Hollywood. After Vermont, the D, up until recently, extended along Wilshire until terminating at Western Avenue in Koreatown. The recent extension, opened in May 2026, extends the D Line from Western Avenue to Wilshire/La Brea, then Wilshire/Fairfax, and finally Wilshire/La Cienega in the easternmost portion of Beverly Hills.</p>
+<p>Wilshire Boulevard is a major east-west artery in Los Angeles, and with this being the case, LACMTA has already released articles lauding the success of the extension, claiming “The new D Line stations added 8,000 – 10,000 new riders per day” but also “The 720 had a 6.5% decrease in year-over-year ridership, largely driven by the expansion of the D line which largely follows the same route along Wilshire Boulevard” <span class="citation" data-cites="lametro2026dline">(<a href="#ref-lametro2026dline" role="doc-biblioref">Los Angeles County Metropolitan Transportation Authority 2026</a>)</span>. The 720 that they are referring to is the 720 rapid bus route, which is a skip-stop bus route that also runs along Wilshire Boulevard in conjunction with the D and with the local 20 bus route. While this claim that bus ridership decreased due to the extension is not entirely corroborated with the available data, the fact that there exists a bus route that is directly competing with the D Line suggests that the extension may have had some impact on bus ridership, and that perhaps we should take this into account when building the dominant pathway. For the New York City case, the 7 Line extension did not have an equivalent continuous preexisting transit service directly paralleling the new corridor to Hudson Yards. That contrast is what motivates treating Los Angeles as <span class="math inline">\(B=1\)</span> and New York as <span class="math inline">\(B=0\)</span>.</p>
+<p>Furthermore, the D Line extends into areas with distinct development patterns, residents, and retail environments. This contrasts with the Hudson Yards area, which was still in a redevelopment period when the 7 Line extension opened. This suggests that preexisting demand (existing bus routes, population, employment, and so on) may have had a more central role in the Wilshire Corridor than in Hudson Yards, and that the two expansions may operate through different parts of the same causal system.</p>
+<p>In the next three sections, we will build the dominant pathway for each case, and then construct the shared PGM structure that I propose fits best for transit expansion analysis.</p>
 </section>
 <section id="sec-3" class="level2" data-number="3">
 <h2 data-number="3" class="anchored" data-anchor-id="sec-3"><span class="header-section-number">3</span> Los Angeles: Demand-First Dominant Pathway</h2>
 <p>For the Los Angeles D Line Section 1 expansion, the dominant hypothesized causal pathway is:</p>
-<p><strong>Preexisting Demand Base (<span class="math inline">\(D_0\)</span>) <span class="math inline">\(\rightarrow\)</span> Established Transit Alternative (<span class="math inline">\(B\)</span>) <span class="math inline">\(\rightarrow\)</span> Transit Expansion (<span class="math inline">\(T\)</span>) <span class="math inline">\(\rightarrow\)</span> Network Accessibility (<span class="math inline">\(A\)</span>) <span class="math inline">\(\rightarrow\)</span> Rail Ridership (<span class="math inline">\(Y\)</span>)</strong></p>
-<p>This pathway represents a <strong>demand-first transit expansion</strong>. Unlike a case in which new rail service is introduced to support a largely undeveloped area, the D Line extension entered a corridor that already contained substantial population, employment, and an established transit market. The expansion therefore did not create the underlying demand base; rather, it introduced higher-capacity rapid transit into an existing market.</p>
-<p>The <strong>Preexisting Demand Base (<span class="math inline">\(D_0\)</span>)</strong> is represented using population and employment within the 10-minute walking catchments surrounding the three new stations. The <strong>Established Transit Alternative (<span class="math inline">\(B\)</span>)</strong> is a binary indicator identifying the presence of continuous transit service along the corridor before rail expansion. For Los Angeles, <span class="math inline">\(B=1\)</span> because the Wilshire corridor was already served by continuous bus service prior to the D Line opening. Importantly, <span class="math inline">\(B\)</span> represents the existence of this transit market and is not constructed from combined Route 20 and 720 ridership.</p>
-<p>The opening of the D Line is represented by <strong>Transit Expansion (<span class="math inline">\(T\)</span>)</strong>, which changes from 0 to 1 beginning in May 2026. The expansion then increases integration with the broader Metro rapid-transit network through <strong>Network Accessibility (<span class="math inline">\(A\)</span>)</strong>. This improved rail accessibility provides a new travel option for an already established corridor and may subsequently affect <strong>Rail Ridership (<span class="math inline">\(Y\)</span>)</strong>.</p>
-<p>The shared PGM also contains pathways through development and direct relationships between preexisting demand and ridership. However, these are not expected to provide the primary source of short-run variation in the Los Angeles case. In particular, no qualifying post-opening development completions are observed during the short May–June 2026 post-treatment period, so the development mediator (<span class="math inline">\(V\)</span>) remains zero throughout the observed Los Angeles series.</p>
-<section id="empirical-implication" class="level3" data-number="3.1">
-<h3 data-number="3.1" class="anchored" data-anchor-id="empirical-implication"><span class="header-section-number">3.1</span> Empirical Implication</h3>
-<p>Because the Los Angeles dataset contains observations both before and after the May 2026 opening, the most directly estimable component of this pathway is the short-run change in rail ridership following treatment. The empirical analysis therefore focuses on the relationship between <span class="math inline">\(T\)</span> and <span class="math inline">\(Y\)</span> while accounting for the preexisting temporal trend in ridership.</p>
+<p><strong>Preexisting Demand Base (<span class="math inline">\(D\)</span>) <span class="math inline">\(\rightarrow\)</span> Established Transit Alternative (<span class="math inline">\(B\)</span>) <span class="math inline">\(\rightarrow\)</span> Transit Expansion (<span class="math inline">\(T\)</span>) <span class="math inline">\(\rightarrow\)</span> Network Accessibility (<span class="math inline">\(A\)</span>) <span class="math inline">\(\rightarrow\)</span> Rail Ridership (<span class="math inline">\(Y\)</span>)</strong></p>
+<p>This pathway represents a <strong>demand-first transit expansion</strong>. Unlike a case in which new rail service is introduced to support a largely undeveloped area, the D Line extension entered a corridor that already contained substantial population, employment, and an established bus corridor. The expansion therefore did not create the underlying demand base; rather, it introduced higher-capacity rapid transit into an existing market.</p>
+<p>The <strong>Preexisting Demand Base (<span class="math inline">\(D\)</span>)</strong> is represented using population and employment within 10-minute walking catchments surrounding the three new stations. The <strong>Established Transit Alternative (<span class="math inline">\(B\)</span>)</strong> is a binary indicator for whether continuous transit service already existed along the corridor before rail expansion. For Los Angeles, <span class="math inline">\(B=1\)</span> because Wilshire already had continuous bus service through Routes 20 and 720. Importantly, <span class="math inline">\(B\)</span> itself is a structural binary variable: it records the presence of that alternative, not the combined ridership of Routes 20 and 720. Route 20/720 ridership is still useful descriptive evidence that Wilshire already had an established transit market, but treating that ridership as <span class="math inline">\(B\)</span> would blur the distinction between an existing transit alternative and the preexisting demand base itself.</p>
+<p>The opening of the D Line is represented by <strong>Transit Expansion (<span class="math inline">\(T\)</span>)</strong>, which changes from 0 to 1 beginning in May 2026. <strong>Network Accessibility (<span class="math inline">\(A\)</span>)</strong> is treated as a post-treatment variable generated by the expansion. Prior to the opening, <span class="math inline">\(A=0\)</span> because the accessibility created by D Line Section 1 did not yet exist. Beginning in May 2026, <span class="math inline">\(A=4/7\)</span>, representing the share of other LACMTA rapid-transit services that become reachable from the expansion with no more than one transfer. This matters because accessibility is an explicit mediator between the opening of the expansion and subsequent rail ridership: when <span class="math inline">\(T\)</span> turns on, <span class="math inline">\(A\)</span> turns on with it.</p>
+<p>The shared PGM also contains pathways through development and direct relationships between preexisting demand and ridership. However, these are not expected to provide the primary source of short-run variation in the Los Angeles case. In particular, no qualifying post-opening development completions are observed during the short May-June 2026 post-treatment period, so the <strong>development mediator (<span class="math inline">\(V\)</span>)</strong> remains zero throughout the observed Los Angeles series. In this case, <span class="math inline">\(V\)</span> measures post-opening qualifying development, not the corridor’s older built environment.</p>
+<p>Because network accessibility changes mechanically with the opening of the extension, <span class="math inline">\(T\)</span> and <span class="math inline">\(A\)</span> cannot be separately identified within the Los Angeles monthly series. The interrupted time-series model therefore estimates the short-run ridership shift associated with the opening of the D Line extension, with the resulting accessibility improvement understood as part of the treatment pathway rather than as an independently estimated coefficient.</p>
 <p>The primary Los Angeles estimand is the short-run change in average weekday rail ridership associated with the opening of D Line Section 1, conditional on the pre-opening ridership trend.</p>
-</section>
-<section id="los-angeles-interrupted-time-series-model" class="level3" data-number="3.2">
-<h3 data-number="3.2" class="anchored" data-anchor-id="los-angeles-interrupted-time-series-model"><span class="header-section-number">3.2</span> Los Angeles Interrupted Time-Series Model</h3>
 <p>The observed monthly rail ridership series is modeled as:</p>
 <p><span class="math display">\[
 Y_t \sim \text{Normal}(\mu_t,\sigma)
@@ -268,195 +307,1217 @@ Y_t \sim \text{Normal}(\mu_t,\sigma)
 <p><span class="math display">\[
 \mu_t = \alpha + \beta_{\text{time}}t + \beta_T T_t
 \]</span></p>
-<p>where <span class="math inline">\(t\)</span> represents the monthly time trend and <span class="math inline">\(T_t\)</span> indicates whether D Line Section 1 is operational. The coefficient <span class="math inline">\(\beta_T\)</span> represents the estimated level change in ridership following the opening, conditional on the preexisting linear trend.</p>
-<div id="860089f0" class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>monthly <span class="op">=</span> pl.read_csv(<span class="st">"data/cleaned/monthly.csv"</span>)</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># isolate Los Angeles</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>la_monthly <span class="op">=</span> monthly.<span class="bu">filter</span>(pl.col(<span class="st">"city"</span>) <span class="op">==</span> <span class="st">"LA"</span>).sort(<span class="st">"month_year"</span>).with_row_index(<span class="st">"time"</span>)</span>
+<p>where <span class="math inline">\(t\)</span> represents the monthly time trend and <span class="math inline">\(T_t\)</span> indicates whether D Line Section 1 is operational. The coefficient <span class="math inline">\(\beta_T\)</span> represents the estimated level change in ridership following the opening, conditional on the preexisting linear trend. Essentially, <span class="math inline">\(\beta_T\)</span> captures the short-run post-opening ridership shift associated with the treatment package as a whole, including the accessibility improvement that arrives with <span class="math inline">\(T\)</span>.</p>
+<p>Let us begin by isolating the Los Angeles monthly dataset and preparing it for analysis.</p>
+<div id="3cdc4b88" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># import libraries</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pymc <span class="im">as</span> pm</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> arviz <span class="im">as</span> az</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> graphviz</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>la_monthly</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>monthly <span class="op">=</span> pl.read_csv(<span class="st">"data/cleaned/monthly.csv"</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># isolate Los Angeles</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>la_monthly <span class="op">=</span> monthly.<span class="bu">filter</span>(pl.col(<span class="st">"city"</span>) <span class="op">==</span> <span class="st">"LA"</span>).sort(<span class="st">"month_year"</span>).with_row_index(<span class="st">"time"</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>la_monthly</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div><style>
+.dataframe > thead > tr,
+.dataframe > tbody > tr {
+  text-align: right;
+  white-space: pre-wrap;
+}
+</style>
+<small>shape: (14, 11)</small>
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">time</th>
+<th data-quarto-table-cell-role="th">city</th>
+<th data-quarto-table-cell-role="th">line</th>
+<th data-quarto-table-cell-role="th">month_year</th>
+<th data-quarto-table-cell-role="th">ridership_raw</th>
+<th data-quarto-table-cell-role="th">Y</th>
+<th data-quarto-table-cell-role="th">D_population</th>
+<th data-quarto-table-cell-role="th">D_jobs</th>
+<th data-quarto-table-cell-role="th">T</th>
+<th data-quarto-table-cell-role="th">A</th>
+<th data-quarto-table-cell-role="th">V</th>
+</tr>
+<tr class="even">
+<th>u32</th>
+<th>str</th>
+<th>str</th>
+<th>str</th>
+<th>f64</th>
+<th>f64</th>
+<th>f64</th>
+<th>f64</th>
+<th>i64</th>
+<th>f64</th>
+<th>i64</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2025-05-01"</td>
+<td>63114.0</td>
+<td>1794.833333</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>0</td>
+<td>0.0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2025-06-01"</td>
+<td>57471.0</td>
+<td>-3848.166667</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>0</td>
+<td>0.0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2025-07-01"</td>
+<td>59417.0</td>
+<td>-1902.166667</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>0</td>
+<td>0.0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2025-08-01"</td>
+<td>60170.0</td>
+<td>-1149.166667</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>0</td>
+<td>0.0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2025-09-01"</td>
+<td>62897.0</td>
+<td>1577.833333</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>0</td>
+<td>0.0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2026-02-01"</td>
+<td>59563.0</td>
+<td>-1756.166667</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>0</td>
+<td>0.0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2026-03-01"</td>
+<td>63451.0</td>
+<td>2131.833333</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>0</td>
+<td>0.0</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2026-04-01"</td>
+<td>64073.0</td>
+<td>2753.833333</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>0</td>
+<td>0.0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2026-05-01"</td>
+<td>69361.0</td>
+<td>8041.833333</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>1</td>
+<td>0.571429</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2026-06-01"</td>
+<td>71846.0</td>
+<td>10526.833333</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>1</td>
+<td>0.571429</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div id="736f3606" class="cell">
+</div>
+</div>
+<p>Now we standardize the ridership and time variables.</p>
+<div id="4880c8b8" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>la_monthly <span class="op">=</span> la_monthly.with_columns(</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    (</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        (pl.col(<span class="st">"ridership_raw"</span>) <span class="op">-</span> pl.col(<span class="st">"ridership_raw"</span>).mean())</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="op">/</span> pl.col(<span class="st">"ridership_raw"</span>).std()</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    ).alias(<span class="st">"ridership_std"</span>),</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    (</span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>        (pl.col(<span class="st">"time"</span>) <span class="op">-</span> pl.col(<span class="st">"time"</span>).mean())</span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">/</span> pl.col(<span class="st">"time"</span>).std()</span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    ).alias(<span class="st">"time_std"</span>)</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>la_monthly</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    ((pl.col(<span class="st">"ridership_raw"</span>) <span class="op">-</span> pl.col(<span class="st">"ridership_raw"</span>).mean())<span class="op">/</span> pl.col(<span class="st">"ridership_raw"</span>).std()).alias(<span class="st">"ridership_std"</span>),</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    ((pl.col(<span class="st">"time"</span>) <span class="op">-</span> pl.col(<span class="st">"time"</span>).mean())<span class="op">/</span> pl.col(<span class="st">"time"</span>).std()).alias(<span class="st">"time_std"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>la_monthly</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<div><style>
+.dataframe > thead > tr,
+.dataframe > tbody > tr {
+  text-align: right;
+  white-space: pre-wrap;
+}
+</style>
+<small>shape: (14, 13)</small>
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">time</th>
+<th data-quarto-table-cell-role="th">city</th>
+<th data-quarto-table-cell-role="th">line</th>
+<th data-quarto-table-cell-role="th">month_year</th>
+<th data-quarto-table-cell-role="th">ridership_raw</th>
+<th data-quarto-table-cell-role="th">Y</th>
+<th data-quarto-table-cell-role="th">D_population</th>
+<th data-quarto-table-cell-role="th">D_jobs</th>
+<th data-quarto-table-cell-role="th">T</th>
+<th data-quarto-table-cell-role="th">A</th>
+<th data-quarto-table-cell-role="th">V</th>
+<th data-quarto-table-cell-role="th">ridership_std</th>
+<th data-quarto-table-cell-role="th">time_std</th>
+</tr>
+<tr class="even">
+<th>u32</th>
+<th>str</th>
+<th>str</th>
+<th>str</th>
+<th>f64</th>
+<th>f64</th>
+<th>f64</th>
+<th>f64</th>
+<th>i64</th>
+<th>f64</th>
+<th>i64</th>
+<th>f64</th>
+<th>f64</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2025-05-01"</td>
+<td>63114.0</td>
+<td>1794.833333</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>0</td>
+<td>0.0</td>
+<td>0</td>
+<td>0.119421</td>
+<td>-1.553797</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2025-06-01"</td>
+<td>57471.0</td>
+<td>-3848.166667</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>0</td>
+<td>0.0</td>
+<td>0</td>
+<td>-1.318978</td>
+<td>-1.314751</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2025-07-01"</td>
+<td>59417.0</td>
+<td>-1902.166667</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>0</td>
+<td>0.0</td>
+<td>0</td>
+<td>-0.822944</td>
+<td>-1.075706</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2025-08-01"</td>
+<td>60170.0</td>
+<td>-1149.166667</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>0</td>
+<td>0.0</td>
+<td>0</td>
+<td>-0.631004</td>
+<td>-0.83666</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2025-09-01"</td>
+<td>62897.0</td>
+<td>1577.833333</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>0</td>
+<td>0.0</td>
+<td>0</td>
+<td>0.064107</td>
+<td>-0.597614</td>
+</tr>
+<tr class="even">
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2026-02-01"</td>
+<td>59563.0</td>
+<td>-1756.166667</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>0</td>
+<td>0.0</td>
+<td>0</td>
+<td>-0.785728</td>
+<td>0.597614</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2026-03-01"</td>
+<td>63451.0</td>
+<td>2131.833333</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>0</td>
+<td>0.0</td>
+<td>0</td>
+<td>0.205322</td>
+<td>0.83666</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2026-04-01"</td>
+<td>64073.0</td>
+<td>2753.833333</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>0</td>
+<td>0.0</td>
+<td>0</td>
+<td>0.363869</td>
+<td>1.075706</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2026-05-01"</td>
+<td>69361.0</td>
+<td>8041.833333</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>1</td>
+<td>0.571429</td>
+<td>0</td>
+<td>1.711779</td>
+<td>1.314751</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>"LA"</td>
+<td>"D Line - Wilshire Corridor"</td>
+<td>"2026-06-01"</td>
+<td>71846.0</td>
+<td>10526.833333</td>
+<td>20489.767535</td>
+<td>31375.114662</td>
+<td>1</td>
+<td>0.571429</td>
+<td>0</td>
+<td>2.345205</td>
+<td>1.553797</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div id="19adcd93" class="cell">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pymc <span class="im">as</span> pm</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> arviz <span class="im">as</span> az</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> graphviz</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> pm.Model() <span class="im">as</span> la_model:</span>
+</div>
+</div>
+<p>Now we can build the interrupted time-series model in PyMC. Because network accessibility changes mechanically with treatment in the observed Los Angeles series, <span class="math inline">\(A\)</span> is not entered as a separate predictor.</p>
+<div id="46a9f135" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> pm.Model() <span class="im">as</span> la_model:</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    alpha <span class="op">=</span> pm.Normal(<span class="st">"alpha"</span>, mu<span class="op">=</span><span class="dv">0</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    beta_time <span class="op">=</span> pm.Normal(<span class="st">"beta_time"</span>, mu<span class="op">=</span><span class="dv">0</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    beta_T <span class="op">=</span> pm.Normal(<span class="st">"beta_T"</span>, mu<span class="op">=</span><span class="dv">0</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">=</span> pm.HalfNormal(<span class="st">"sigma"</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    alpha <span class="op">=</span> pm.Normal(<span class="st">"alpha"</span>, mu<span class="op">=</span><span class="dv">0</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    beta_time <span class="op">=</span> pm.Normal(<span class="st">"beta_time"</span>, mu<span class="op">=</span><span class="dv">0</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    beta_T <span class="op">=</span> pm.Normal(<span class="st">"beta_T"</span>, mu<span class="op">=</span><span class="dv">0</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">=</span> pm.HalfNormal(<span class="st">"sigma"</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    mu <span class="op">=</span> alpha <span class="op">+</span> beta_time <span class="op">*</span> la_monthly[<span class="st">"time_std"</span>].to_numpy() <span class="op">+</span> beta_T <span class="op">*</span> la_monthly[<span class="st">"T"</span>].to_numpy()</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    Y_obs <span class="op">=</span> pm.Normal(<span class="st">"Y_obs"</span>, mu<span class="op">=</span>mu, sigma<span class="op">=</span>sigma, observed<span class="op">=</span>la_monthly[<span class="st">"ridership_std"</span>].to_numpy())</span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    la_trace <span class="op">=</span> pm.sample(</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        <span class="dv">2000</span>,</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>        tune<span class="op">=</span><span class="dv">1000</span>,</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>        target_accept<span class="op">=</span><span class="fl">0.9</span>,</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        random_seed<span class="op">=</span><span class="dv">5650</span></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>az.plot_trace(la_trace)</span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    mu <span class="op">=</span> alpha <span class="op">+</span> beta_time <span class="op">*</span> la_monthly[<span class="st">"time_std"</span>].to_numpy() <span class="op">+</span> beta_T <span class="op">*</span> la_monthly[<span class="st">"T"</span>].to_numpy()</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    Y_obs <span class="op">=</span> pm.Normal(<span class="st">"Y_obs"</span>, mu<span class="op">=</span>mu, sigma<span class="op">=</span>sigma, observed<span class="op">=</span>la_monthly[<span class="st">"ridership_std"</span>].to_numpy())</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    la_trace <span class="op">=</span> pm.sample(</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>        <span class="dv">2000</span>,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>        tune<span class="op">=</span><span class="dv">1000</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        target_accept<span class="op">=</span><span class="fl">0.9</span>,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        random_seed<span class="op">=</span><span class="dv">5650</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>az.plot_trace(la_trace)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [alpha, beta_time, beta_T, sigma]</code></pre>
 </div>
-<div id="555893ab" class="cell">
-<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>az.summary(</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    la_trace,</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    var_names<span class="op">=</span>[<span class="st">"alpha"</span>, <span class="st">"beta_time"</span>, <span class="st">"beta_T"</span>, <span class="st">"sigma"</span>]</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<script type="application/vnd.jupyter.widget-view+json">
+{"model_id":"a86b2f5ce1be4040888735905b410966","version_major":2,"version_minor":0,"quarto_mimetype":"application/vnd.jupyter.widget-view+json"}
+</script>
 </div>
-<p>The Bayesian interrupted time-series model estimates that the opening of D Line Section 1 was associated with an immediate increase of approximately 5,900 average weekday rail riders, with an 89% credible interval of roughly 2,500 to 9,000 riders, conditional on the pre-opening ridership trend. Because only two post-opening months are currently observed, this estimate should be interpreted as evidence of a short-run ridership discontinuity rather than a definitive long-run treatment effect.</p>
-</section>
+<div class="cell-output cell-output-display">
+<pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Sampling 4 chains for 1_000 tune and 2_000 draw iterations (4_000 + 8_000 draws total) took 2 seconds.</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-4-output-5.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The trace plots also show that <span class="math inline">\(\beta_T\)</span> remains consistently positive across the posterior draws, while <span class="math inline">\(\beta_{\text{time}}\)</span> is also generally positive. This is consistent with the posterior summary, where the estimated post-opening ridership shift remains above zero after accounting for the underlying time trend. The positive <span class="math inline">\(\beta_{\text{time}}\)</span> coefficient matters here because it tells us that ridership was already moving upward before the opening; the model is not mistaking that pre-opening trend for a treatment effect.</p>
+<div id="585a0c7f" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>az.summary(la_trace, var_names<span class="op">=</span>[<span class="st">"alpha"</span>, <span class="st">"beta_time"</span>, <span class="st">"beta_T"</span>, <span class="st">"sigma"</span>])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">mean</th>
+<th data-quarto-table-cell-role="th">sd</th>
+<th data-quarto-table-cell-role="th">eti89_lb</th>
+<th data-quarto-table-cell-role="th">eti89_ub</th>
+<th data-quarto-table-cell-role="th">ess_bulk</th>
+<th data-quarto-table-cell-role="th">ess_tail</th>
+<th data-quarto-table-cell-role="th">r_hat</th>
+<th data-quarto-table-cell-role="th">mcse_mean</th>
+<th data-quarto-table-cell-role="th">mcse_sd</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">alpha</td>
+<td>-0.211</td>
+<td>0.171</td>
+<td>-0.47</td>
+<td>0.062</td>
+<td>5057</td>
+<td>4735</td>
+<td>1.00</td>
+<td>0.0024</td>
+<td>0.002</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">beta_time</td>
+<td>0.325</td>
+<td>0.197</td>
+<td>0.023</td>
+<td>0.65</td>
+<td>4709</td>
+<td>4478</td>
+<td>1.00</td>
+<td>0.0029</td>
+<td>0.0024</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">beta_T</td>
+<td>1.52</td>
+<td>0.51</td>
+<td>0.67</td>
+<td>2.3</td>
+<td>4128</td>
+<td>4182</td>
+<td>1.00</td>
+<td>0.0081</td>
+<td>0.0068</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">sigma</td>
+<td>0.589</td>
+<td>0.145</td>
+<td>0.41</td>
+<td>0.85</td>
+<td>4537</td>
+<td>4621</td>
+<td>1.00</td>
+<td>0.0022</td>
+<td>0.0024</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="0f09e1a1" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>ridership_sd <span class="op">=</span> la_monthly[<span class="st">"ridership_raw"</span>].std()</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>beta_T_riders <span class="op">=</span> la_trace.posterior[<span class="st">"beta_T"</span>] <span class="op">*</span> ridership_sd</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>az.summary(beta_T_riders)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">mean</th>
+<th data-quarto-table-cell-role="th">sd</th>
+<th data-quarto-table-cell-role="th">eti89_lb</th>
+<th data-quarto-table-cell-role="th">eti89_ub</th>
+<th data-quarto-table-cell-role="th">ess_bulk</th>
+<th data-quarto-table-cell-role="th">ess_tail</th>
+<th data-quarto-table-cell-role="th">r_hat</th>
+<th data-quarto-table-cell-role="th">mcse_mean</th>
+<th data-quarto-table-cell-role="th">mcse_sd</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">beta_T</td>
+<td>6e+03</td>
+<td>2e+03</td>
+<td>2600</td>
+<td>9000</td>
+<td>4128</td>
+<td>4182</td>
+<td>1.00</td>
+<td>32</td>
+<td>27</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The Bayesian interrupted time-series model estimates that the opening of D Line Section 1 was associated with a short-run level increase of approximately <strong>6,000 average weekday rail riders</strong>, with an 89% credible interval of roughly <strong>2,600 to 9,000 riders</strong>, conditional on the pre-opening linear trend. On the standardized scale, the posterior mean for <span class="math inline">\(\beta_T\)</span> is approximately 1.52, with an 89% credible interval of roughly 0.67 to 2.30. Because only two post-opening months are observed, this estimate should be interpreted as evidence of a short-run ridership discontinuity rather than a definitive long-run causal effect.</p>
 </section>
 <section id="sec-4" class="level2" data-number="4">
-<h2 data-number="4" class="anchored" data-anchor-id="sec-4"><span class="header-section-number">4</span> New York: Transit Expansion Dominant Pathway</h2>
-<div id="cd288ff0" class="cell">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># isolate New York</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>nyc_monthly <span class="op">=</span> (</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    monthly</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">filter</span>(pl.col(<span class="st">"city"</span>) <span class="op">==</span> <span class="st">"NYC"</span>)</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    .sort(<span class="st">"month_year"</span>)</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    .with_row_index(<span class="st">"time"</span>)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>nyc_monthly</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<h2 data-number="4" class="anchored" data-anchor-id="sec-4"><span class="header-section-number">4</span> New York: Expansion-First Dominant Pathway</h2>
+<p>For the Hudson Yards 7 Line extension, the dominant hypothesized causal pathway is:</p>
+<p><strong>Preexisting Demand Base (<span class="math inline">\(D\)</span>) <span class="math inline">\(\rightarrow\)</span> Transit Expansion (<span class="math inline">\(T\)</span>) <span class="math inline">\(\rightarrow\)</span> Network Accessibility (<span class="math inline">\(A\)</span>) <span class="math inline">\(\rightarrow\)</span> Development (<span class="math inline">\(V\)</span>) <span class="math inline">\(\rightarrow\)</span> Rail Ridership (<span class="math inline">\(Y\)</span>)</strong></p>
+<p>This pathway represents an <strong>expansion-first transit intervention</strong>. Unlike the Wilshire corridor, Hudson Yards was still undergoing substantial redevelopment when rail service opened. The 7 Line extension therefore provided rapid-transit accessibility to an area whose built environment and ridership-generating activity continued to develop after the station entered service.</p>
+<p>As in Los Angeles, <strong>Transit Expansion (<span class="math inline">\(T\)</span>)</strong> represents the opening of the new rail infrastructure and <strong>Network Accessibility (<span class="math inline">\(A\)</span>)</strong> represents the accessibility generated by that expansion. However, the New York dataset begins in September 2015, the month in which the Hudson Yards station opened. As a result, <span class="math inline">\(T=1\)</span> throughout the observed New York series, and a direct pre/post <span class="math inline">\(T \rightarrow Y\)</span> effect cannot be estimated. The main difference here is that New York does not give us a before-and-after opening contrast; instead, it gives us variation in what happens after the station is already open.</p>
+<p>The New York analysis therefore focuses on <strong>Development (<span class="math inline">\(V\)</span>)</strong>, defined as the cumulative number of qualifying development completions occurring on or after the opening month, and on <strong>Rail Ridership (<span class="math inline">\(Y\)</span>)</strong> at 34 St-Hudson Yards. This lets us ask whether the post-opening development trajectory lines up with growth in station usage, even if we cannot separately identify every arrow along the red pathway.</p>
+<p>The directly observed relationship between development and ridership is strong, but cumulative development also naturally increases over time. For this reason, the analysis compares a Bayesian model using development to predict ridership against a competing model using elapsed time alone. Rather than putting <span class="math inline">\(V\)</span> and time into the same regression and pretending their effects can be cleanly separated, the two models are estimated separately and then compared.</p>
+<p>Let’s prepare the New York monthly dataset for analysis.</p>
+<div id="45e7f12c" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># isolate New York</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>nyc_monthly <span class="op">=</span> (</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    monthly</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    .<span class="bu">filter</span>(pl.col(<span class="st">"city"</span>) <span class="op">==</span> <span class="st">"NYC"</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    .sort(<span class="st">"month_year"</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    .with_row_index(<span class="st">"time"</span>)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>nyc_monthly</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div><style>
+.dataframe > thead > tr,
+.dataframe > tbody > tr {
+  text-align: right;
+  white-space: pre-wrap;
+}
+</style>
+<small>shape: (52, 11)</small>
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">time</th>
+<th data-quarto-table-cell-role="th">city</th>
+<th data-quarto-table-cell-role="th">line</th>
+<th data-quarto-table-cell-role="th">month_year</th>
+<th data-quarto-table-cell-role="th">ridership_raw</th>
+<th data-quarto-table-cell-role="th">Y</th>
+<th data-quarto-table-cell-role="th">D_population</th>
+<th data-quarto-table-cell-role="th">D_jobs</th>
+<th data-quarto-table-cell-role="th">T</th>
+<th data-quarto-table-cell-role="th">A</th>
+<th data-quarto-table-cell-role="th">V</th>
+</tr>
+<tr class="even">
+<th>u32</th>
+<th>str</th>
+<th>str</th>
+<th>str</th>
+<th>f64</th>
+<th>f64</th>
+<th>f64</th>
+<th>f64</th>
+<th>i64</th>
+<th>f64</th>
+<th>i64</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>"NYC"</td>
+<td>"7 Line - Hudson Yards"</td>
+<td>"2015-09-01"</td>
+<td>6884.538462</td>
+<td>6884.538462</td>
+<td>11152.742505</td>
+<td>14194.627122</td>
+<td>1</td>
+<td>0.76</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>"NYC"</td>
+<td>"7 Line - Hudson Yards"</td>
+<td>"2015-10-01"</td>
+<td>7974.647059</td>
+<td>7974.647059</td>
+<td>11152.742505</td>
+<td>14194.627122</td>
+<td>1</td>
+<td>0.76</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>"NYC"</td>
+<td>"7 Line - Hudson Yards"</td>
+<td>"2015-11-01"</td>
+<td>6468.090909</td>
+<td>6468.090909</td>
+<td>11152.742505</td>
+<td>14194.627122</td>
+<td>1</td>
+<td>0.76</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>"NYC"</td>
+<td>"7 Line - Hudson Yards"</td>
+<td>"2015-12-01"</td>
+<td>5896.521739</td>
+<td>5896.521739</td>
+<td>11152.742505</td>
+<td>14194.627122</td>
+<td>1</td>
+<td>0.76</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>"NYC"</td>
+<td>"7 Line - Hudson Yards"</td>
+<td>"2016-01-01"</td>
+<td>6613.857143</td>
+<td>6613.857143</td>
+<td>11152.742505</td>
+<td>14194.627122</td>
+<td>1</td>
+<td>0.76</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr class="odd">
+<td>47</td>
+<td>"NYC"</td>
+<td>"7 Line - Hudson Yards"</td>
+<td>"2019-08-01"</td>
+<td>20415.176471</td>
+<td>20415.176471</td>
+<td>11152.742505</td>
+<td>14194.627122</td>
+<td>1</td>
+<td>0.76</td>
+<td>43</td>
+</tr>
+<tr class="even">
+<td>48</td>
+<td>"NYC"</td>
+<td>"7 Line - Hudson Yards"</td>
+<td>"2019-09-01"</td>
+<td>19871.333333</td>
+<td>19871.333333</td>
+<td>11152.742505</td>
+<td>14194.627122</td>
+<td>1</td>
+<td>0.76</td>
+<td>44</td>
+</tr>
+<tr class="odd">
+<td>49</td>
+<td>"NYC"</td>
+<td>"7 Line - Hudson Yards"</td>
+<td>"2019-10-01"</td>
+<td>22835.0</td>
+<td>22835.0</td>
+<td>11152.742505</td>
+<td>14194.627122</td>
+<td>1</td>
+<td>0.76</td>
+<td>47</td>
+</tr>
+<tr class="even">
+<td>50</td>
+<td>"NYC"</td>
+<td>"7 Line - Hudson Yards"</td>
+<td>"2019-11-01"</td>
+<td>20620.380952</td>
+<td>20620.380952</td>
+<td>11152.742505</td>
+<td>14194.627122</td>
+<td>1</td>
+<td>0.76</td>
+<td>47</td>
+</tr>
+<tr class="odd">
+<td>51</td>
+<td>"NYC"</td>
+<td>"7 Line - Hudson Yards"</td>
+<td>"2019-12-01"</td>
+<td>19762.4</td>
+<td>19762.4</td>
+<td>11152.742505</td>
+<td>14194.627122</td>
+<td>1</td>
+<td>0.76</td>
+<td>47</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div id="09aa3864" class="cell">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>nyc_monthly <span class="op">=</span> nyc_monthly.with_columns(</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    (</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>        (pl.col(<span class="st">"ridership_raw"</span>) <span class="op">-</span> pl.col(<span class="st">"ridership_raw"</span>).mean())</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        <span class="op">/</span> pl.col(<span class="st">"ridership_raw"</span>).std()</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    ).alias(<span class="st">"ridership_std"</span>),</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    (</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        (pl.col(<span class="st">"V"</span>) <span class="op">-</span> pl.col(<span class="st">"V"</span>).mean())</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">/</span> pl.col(<span class="st">"V"</span>).std()</span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    ).alias(<span class="st">"V_std"</span>)</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="760e2c9c" class="cell">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>nyc_monthly.select(pl.corr(<span class="st">"ridership_raw"</span>, <span class="st">"V"</span>).alias(<span class="st">"corr_ridership_V"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="8f7dc7ea" class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>nyc_monthly.select(</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    pl.corr(<span class="st">"time"</span>, <span class="st">"V"</span>).alias(<span class="st">"corr_time_V"</span>)</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div>
-<div id="be378aff" class="cell">
+<p>Now we standardize the ridership and development variables.</p>
+<div id="e4952216" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>nyc_monthly <span class="op">=</span> nyc_monthly.with_columns(</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    (</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>        (pl.col(<span class="st">"time"</span>) <span class="op">-</span> pl.col(<span class="st">"time"</span>).mean())</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        <span class="op">/</span> pl.col(<span class="st">"time"</span>).std()</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    ).alias(<span class="st">"time_std"</span>)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>        (pl.col(<span class="st">"ridership_raw"</span>) <span class="op">-</span> pl.col(<span class="st">"ridership_raw"</span>).mean())</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>        <span class="op">/</span> pl.col(<span class="st">"ridership_raw"</span>).std()</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    ).alias(<span class="st">"ridership_std"</span>),</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    (</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        (pl.col(<span class="st">"V"</span>) <span class="op">-</span> pl.col(<span class="st">"V"</span>).mean())</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">/</span> pl.col(<span class="st">"V"</span>).std()</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    ).alias(<span class="st">"V_std"</span>)</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="5dd4f54e" class="cell">
-<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> pm.Model() <span class="im">as</span> nyc_development_model:</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    alpha <span class="op">=</span> pm.Normal(<span class="st">"alpha"</span>, mu<span class="op">=</span><span class="dv">0</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    beta_V <span class="op">=</span> pm.Normal(<span class="st">"beta_V"</span>, mu<span class="op">=</span><span class="dv">0</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">=</span> pm.HalfNormal(<span class="st">"sigma"</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    mu <span class="op">=</span> (</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>        alpha</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> beta_V <span class="op">*</span> nyc_monthly[<span class="st">"V_std"</span>].to_numpy()</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    Y_obs <span class="op">=</span> pm.Normal(</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Y_obs"</span>,</span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>        mu<span class="op">=</span>mu,</span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a>        sigma<span class="op">=</span>sigma,</span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>        observed<span class="op">=</span>nyc_monthly[<span class="st">"ridership_std"</span>].to_numpy()</span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>    nyc_development_trace <span class="op">=</span> pm.sample(</span>
-<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>        <span class="dv">2000</span>,</span>
-<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>        tune<span class="op">=</span><span class="dv">1000</span>,</span>
-<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a>        target_accept<span class="op">=</span><span class="fl">0.9</span>,</span>
-<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a>        random_seed<span class="op">=</span><span class="dv">42</span>,</span>
-<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a>        idata_kwargs<span class="op">=</span>{<span class="st">"log_likelihood"</span>: <span class="va">True</span>}</span>
-<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Now we can calculate the correlation between cumulative post-opening development and Hudson Yards ridership.</p>
+<div id="20706682" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>nyc_monthly.select(pl.corr(<span class="st">"ridership_raw"</span>, <span class="st">"V"</span>).alias(<span class="st">"corr_ridership_V"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<div><style>
+.dataframe > thead > tr,
+.dataframe > tbody > tr {
+  text-align: right;
+  white-space: pre-wrap;
+}
+</style>
+<small>shape: (1, 1)</small>
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">corr_ridership_V</th>
+</tr>
+<tr class="even">
+<th>f64</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.883164</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div id="f4d7ec9c" class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> pm.Model() <span class="im">as</span> nyc_time_model:</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    alpha <span class="op">=</span> pm.Normal(<span class="st">"alpha"</span>, mu<span class="op">=</span><span class="dv">0</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    beta_time <span class="op">=</span> pm.Normal(<span class="st">"beta_time"</span>, mu<span class="op">=</span><span class="dv">0</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">=</span> pm.HalfNormal(<span class="st">"sigma"</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    mu <span class="op">=</span> (</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>        alpha</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> beta_time <span class="op">*</span> nyc_monthly[<span class="st">"time_std"</span>].to_numpy()</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    Y_obs <span class="op">=</span> pm.Normal(</span>
-<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Y_obs"</span>,</span>
-<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>        mu<span class="op">=</span>mu,</span>
-<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>        sigma<span class="op">=</span>sigma,</span>
-<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>        observed<span class="op">=</span>nyc_monthly[<span class="st">"ridership_std"</span>].to_numpy()</span>
-<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>    nyc_time_trace <span class="op">=</span> pm.sample(</span>
-<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>        <span class="dv">2000</span>,</span>
-<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>        tune<span class="op">=</span><span class="dv">1000</span>,</span>
-<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>        target_accept<span class="op">=</span><span class="fl">0.9</span>,</span>
-<span id="cb11-23"><a href="#cb11-23" aria-hidden="true" tabindex="-1"></a>        random_seed<span class="op">=</span><span class="dv">42</span>,</span>
-<span id="cb11-24"><a href="#cb11-24" aria-hidden="true" tabindex="-1"></a>        idata_kwargs<span class="op">=</span>{<span class="st">"log_likelihood"</span>: <span class="va">True</span>}</span>
-<span id="cb11-25"><a href="#cb11-25" aria-hidden="true" tabindex="-1"></a>    )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="7752da23" class="cell">
-<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>az.compare(</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    {</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Development"</span>: nyc_development_trace,</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Time"</span>: nyc_time_trace</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    }</span>
+</div>
+<p>Cumulative post-opening development and Hudson Yards ridership are strongly positively associated, with a correlation of approximately <span class="math inline">\(0.883\)</span>. However, this association alone does not establish that development caused the ridership increase.</p>
+<p>Now we can calculate the correlation between elapsed time and cumulative development.</p>
+<div id="4aec9647" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>nyc_monthly.select(pl.corr(<span class="st">"time"</span>, <span class="st">"V"</span>).alias(<span class="st">"corr_time_V"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div><style>
+.dataframe > thead > tr,
+.dataframe > tbody > tr {
+  text-align: right;
+  white-space: pre-wrap;
+}
+</style>
+<small>shape: (1, 1)</small>
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">corr_time_V</th>
+</tr>
+<tr class="even">
+<th>f64</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.978094</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<p>The correlation between elapsed time and cumulative development is approximately <span class="math inline">\(0.978\)</span>. Essentially, the two variables are nearly moving together across the observed period, which makes it difficult to isolate an independent causal effect of development. Including both as predictors in the same regression would therefore make their independent contributions hard to distinguish. Instead, two competing Bayesian models are estimated: one using cumulative development and one using elapsed time.</p>
+<p>Now we can standardize the time variable.</p>
+<div id="14f10d24" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>nyc_monthly <span class="op">=</span> nyc_monthly.with_columns(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    (</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>        (pl.col(<span class="st">"time"</span>) <span class="op">-</span> pl.col(<span class="st">"time"</span>).mean())</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>        <span class="op">/</span> pl.col(<span class="st">"time"</span>).std()</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>    ).alias(<span class="st">"time_std"</span>)</span>
 <span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<div id="e4498956" class="cell">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>az.summary(</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    nyc_development_trace,</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    var_names<span class="op">=</span>[<span class="st">"alpha"</span>, <span class="st">"beta_V"</span>, <span class="st">"sigma"</span>]</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Now we can build the development model in PyMC.</p>
+<div id="2082184e" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> pm.Model() <span class="im">as</span> nyc_development_model:</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    alpha <span class="op">=</span> pm.Normal(<span class="st">"alpha"</span>, mu<span class="op">=</span><span class="dv">0</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    beta_V <span class="op">=</span> pm.Normal(<span class="st">"beta_V"</span>, mu<span class="op">=</span><span class="dv">0</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">=</span> pm.HalfNormal(<span class="st">"sigma"</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    mu <span class="op">=</span> (</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>        alpha</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> beta_V <span class="op">*</span> nyc_monthly[<span class="st">"V_std"</span>].to_numpy()</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    Y_obs <span class="op">=</span> pm.Normal(</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Y_obs"</span>,</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>        mu<span class="op">=</span>mu,</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>        sigma<span class="op">=</span>sigma,</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>        observed<span class="op">=</span>nyc_monthly[<span class="st">"ridership_std"</span>].to_numpy()</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>    nyc_development_trace <span class="op">=</span> pm.sample(</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>        <span class="dv">2000</span>,</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>        tune<span class="op">=</span><span class="dv">1000</span>,</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>        target_accept<span class="op">=</span><span class="fl">0.9</span>,</span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>        random_seed<span class="op">=</span><span class="dv">42</span>,</span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>        idata_kwargs<span class="op">=</span>{<span class="st">"log_likelihood"</span>: <span class="va">True</span>}</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>az.plot_trace(</span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>    nyc_development_trace,</span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>    var_names<span class="op">=</span>[<span class="st">"alpha"</span>, <span class="st">"beta_V"</span>, <span class="st">"sigma"</span>]</span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [alpha, beta_V, sigma]</code></pre>
 </div>
+<div class="cell-output cell-output-display">
+<script type="application/vnd.jupyter.widget-view+json">
+{"model_id":"3ade97aa854548e39298966b41e2d27e","version_major":2,"version_minor":0,"quarto_mimetype":"application/vnd.jupyter.widget-view+json"}
+</script>
+</div>
+<div class="cell-output cell-output-display">
+<pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/Users/alexgarcia/Documents/dsan5650/dsan5650-final-project/.venv/lib/python3.12/site-packages/pymc/sampling/mcmc.py:1163: FutureWarning: Passing `log_likelihood` via `idata_kwargs` is deprecated and will be removed in future versions. Call `pm.compute_log_likelihood(idata)` instead.
+  return _sample_return(
+Sampling 4 chains for 1_000 tune and 2_000 draw iterations (4_000 + 8_000 draws total) took 2 seconds.</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-12-output-5.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Now we can build the time-only model in PyMC.</p>
+<div id="2291b813" class="cell" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> pm.Model() <span class="im">as</span> nyc_time_model:</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    alpha <span class="op">=</span> pm.Normal(<span class="st">"alpha"</span>, mu<span class="op">=</span><span class="dv">0</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>    beta_time <span class="op">=</span> pm.Normal(<span class="st">"beta_time"</span>, mu<span class="op">=</span><span class="dv">0</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>    sigma <span class="op">=</span> pm.HalfNormal(<span class="st">"sigma"</span>, sigma<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>    mu <span class="op">=</span> (</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>        alpha</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> beta_time <span class="op">*</span> nyc_monthly[<span class="st">"time_std"</span>].to_numpy()</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>    Y_obs <span class="op">=</span> pm.Normal(</span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Y_obs"</span>,</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>        mu<span class="op">=</span>mu,</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>        sigma<span class="op">=</span>sigma,</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>        observed<span class="op">=</span>nyc_monthly[<span class="st">"ridership_std"</span>].to_numpy()</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a>    nyc_time_trace <span class="op">=</span> pm.sample(</span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>        <span class="dv">2000</span>,</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>        tune<span class="op">=</span><span class="dv">1000</span>,</span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>        target_accept<span class="op">=</span><span class="fl">0.9</span>,</span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a>        random_seed<span class="op">=</span><span class="dv">42</span>,</span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a>        idata_kwargs<span class="op">=</span>{<span class="st">"log_likelihood"</span>: <span class="va">True</span>}</span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>az.plot_trace(</span>
+<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a>    nyc_time_trace,</span>
+<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a>    var_names<span class="op">=</span>[<span class="st">"alpha"</span>, <span class="st">"beta_time"</span>, <span class="st">"sigma"</span>]</span>
+<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Initializing NUTS using jitter+adapt_diag...
+Multiprocess sampling (4 chains in 4 jobs)
+NUTS: [alpha, beta_time, sigma]</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<script type="application/vnd.jupyter.widget-view+json">
+{"model_id":"7b81229fa42e407692047735c45f6881","version_major":2,"version_minor":0,"quarto_mimetype":"application/vnd.jupyter.widget-view+json"}
+</script>
+</div>
+<div class="cell-output cell-output-display">
+<pre style="white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace"></pre>
+</div>
+<div class="cell-output cell-output-stderr">
+<pre><code>/Users/alexgarcia/Documents/dsan5650/dsan5650-final-project/.venv/lib/python3.12/site-packages/pymc/sampling/mcmc.py:1163: FutureWarning: Passing `log_likelihood` via `idata_kwargs` is deprecated and will be removed in future versions. Call `pm.compute_log_likelihood(idata)` instead.
+  return _sample_return(
+Sampling 4 chains for 1_000 tune and 2_000 draw iterations (4_000 + 8_000 draws total) took 1 seconds.</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-13-output-5.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The trace plots show substantial overlap and stable mixing across the posterior chains. In particular, <span class="math inline">\(\beta_V\)</span> remains consistently positive across the posterior draws, suggesting a stable positive relationship between cumulative post-opening development and Hudson Yards ridership.</p>
+<div id="193a8eb1" class="cell" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>az.compare(</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>    {</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Development"</span>: nyc_development_trace,</span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>        <span class="st">"Time"</span>: nyc_time_trace</span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="13">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">rank</th>
+<th data-quarto-table-cell-role="th">elpd_diff</th>
+<th data-quarto-table-cell-role="th">dse</th>
+<th data-quarto-table-cell-role="th">p_worse</th>
+<th data-quarto-table-cell-role="th">diag_diff</th>
+<th data-quarto-table-cell-role="th">diag_elpd</th>
+<th data-quarto-table-cell-role="th">p</th>
+<th data-quarto-table-cell-role="th">elpd</th>
+<th data-quarto-table-cell-role="th">se</th>
+<th data-quarto-table-cell-role="th">weight</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">Development</td>
+<td>0</td>
+<td>0.0</td>
+<td>0.0</td>
+<td>NaN</td>
+<td></td>
+<td></td>
+<td>3.5</td>
+<td>-40.0</td>
+<td>6.0</td>
+<td>1.0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">Time</td>
+<td>1</td>
+<td>-9.0</td>
+<td>3.1</td>
+<td>1.0</td>
+<td>N &lt; 100</td>
+<td></td>
+<td>2.8</td>
+<td>-46.0</td>
+<td>4.5</td>
+<td>0.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The development model performs better than the time-only model in leave-one-out predictive comparison. This suggests that the changes around Hudson Yards line up more closely with the development trajectory than with the passage of time alone. This does not mean that development is independently causing the ridership increase, especially because development and time are almost perfectly correlated. The more careful interpretation is that development provides a better predictive description of the post-opening ridership trajectory than a simple linear time trend.</p>
+<div id="81dc0af8" class="cell" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>az.summary(</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    nyc_development_trace,</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>    var_names<span class="op">=</span>[<span class="st">"alpha"</span>, <span class="st">"beta_V"</span>, <span class="st">"sigma"</span>]</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">mean</th>
+<th data-quarto-table-cell-role="th">sd</th>
+<th data-quarto-table-cell-role="th">eti89_lb</th>
+<th data-quarto-table-cell-role="th">eti89_ub</th>
+<th data-quarto-table-cell-role="th">ess_bulk</th>
+<th data-quarto-table-cell-role="th">ess_tail</th>
+<th data-quarto-table-cell-role="th">r_hat</th>
+<th data-quarto-table-cell-role="th">mcse_mean</th>
+<th data-quarto-table-cell-role="th">mcse_sd</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">alpha</td>
+<td>-0.001</td>
+<td>0.068</td>
+<td>-0.11</td>
+<td>0.11</td>
+<td>7092</td>
+<td>5595</td>
+<td>1.00</td>
+<td>0.00081</td>
+<td>0.0006</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">beta_V</td>
+<td>0.88</td>
+<td>0.069</td>
+<td>0.77</td>
+<td>0.99</td>
+<td>7824</td>
+<td>5970</td>
+<td>1.00</td>
+<td>0.00078</td>
+<td>0.00057</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">sigma</td>
+<td>0.484</td>
+<td>0.05</td>
+<td>0.41</td>
+<td>0.57</td>
+<td>6247</td>
+<td>5586</td>
+<td>1.00</td>
+<td>0.00065</td>
+<td>0.00052</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>The posterior mean for <span class="math inline">\(\beta_V\)</span> is approximately <strong>0.88</strong>, with an 89% credible interval of approximately <strong>0.77 to 0.99</strong>. Because both development and ridership are standardized, this indicates that a one-standard-deviation increase in cumulative post-opening development is associated with approximately a 0.88-standard-deviation increase in Hudson Yards ridership.</p>
+<p>This result provides evidence that development closely tracks the post-opening ridership trajectory. However, because cumulative development and elapsed time are extremely highly correlated, <span class="math inline">\(\beta_V\)</span> should not be interpreted as a clean causal effect of development on ridership. Rather, it is consistent with the hypothesized expansion-first pathway in which transit accessibility and subsequent development evolve alongside increasing station usage.</p>
 </section>
 <section id="sec-5" class="level2" data-number="5">
 <h2 data-number="5" class="anchored" data-anchor-id="sec-5"><span class="header-section-number">5</span> Final PGM Structure</h2>
+<p>The Los Angeles and New York analyses can now be placed within a single shared probabilistic graphical model. For this project, the proposed structure contains six primary variables:</p>
+<ul>
+<li><strong><span class="math inline">\(D\)</span></strong> = Preexisting Demand Base</li>
+<li><strong><span class="math inline">\(B\)</span></strong> = Established Transit Alternative</li>
+<li><strong><span class="math inline">\(T\)</span></strong> = Transit Expansion</li>
+<li><strong><span class="math inline">\(A\)</span></strong> = Network Accessibility</li>
+<li><strong><span class="math inline">\(V\)</span></strong> = Development</li>
+<li><strong><span class="math inline">\(Y\)</span></strong> = Rail Ridership</li>
+</ul>
+<div id="fig-3" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="images/final_dag.png" class="img-fluid figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Final PGM Structure
+</figcaption>
+</figure>
+</div>
+<p>In Figure <a href="#fig-3" class="quarto-xref">Figure&nbsp;3</a>, blue arrows identify the dominant Los Angeles pathway, red arrows identify the dominant New York pathway, and purple arrows represent relationships shared across the broader causal structure. Importantly, this is one shared PGM rather than two separate DAGs. The cases simply emphasize different routes through the same causal system.</p>
+<p>This figure is a model of how transit expansion, demand, accessibility, and development can generate ridership. It is not a claim that every edge has been independently estimated. The complete shared structure still includes the directed relationships <span class="math inline">\(D \rightarrow B\)</span>, <span class="math inline">\(D \rightarrow T\)</span>, <span class="math inline">\(D \rightarrow Y\)</span>, <span class="math inline">\(B \rightarrow T\)</span>, <span class="math inline">\(B \rightarrow Y\)</span>, <span class="math inline">\(T \rightarrow A\)</span>, <span class="math inline">\(A \rightarrow V\)</span>, <span class="math inline">\(A \rightarrow Y\)</span>, and <span class="math inline">\(V \rightarrow Y\)</span>. Some of those arrows matter more in one case than the other, but they remain part of the same underlying story.</p>
+<p>Transit infrastructure is not randomly assigned. Places with existing population, employment, or established transit demand may both be more likely to receive new infrastructure and more likely to have high ridership. This creates important backdoor paths such as:</p>
+<p><span class="math display">\[
+T \leftarrow D \rightarrow Y
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+T \leftarrow B \rightarrow Y.
+\]</span></p>
+<p>In other words, if we simply compared areas with and without expansion, we might mistake preexisting demand conditions for effects of the expansion itself. The PGM makes those confounding routes explicit even when a given empirical model cannot block every one of them perfectly.</p>
+<p>The two cases emphasize different dominant pathways through this shared system. For Los Angeles, the blue pathway is:</p>
+<p><span class="math display">\[
+D \rightarrow B \rightarrow T \rightarrow A \rightarrow Y.
+\]</span></p>
+<p>Wilshire already contained population, employment, commercial activity, and continuous bus service before D Line Section 1 opened. Because the Los Angeles series includes both pre- and post-treatment months, the Bayesian interrupted time-series model can estimate a short-run opening discontinuity. That estimate, roughly 6,000 additional average weekday riders after accounting for the pre-opening trend, is consistent with a demand-first expansion in which higher-capacity rail enters an established travel market.</p>
+<p>For New York, the red pathway is:</p>
+<p><span class="math display">\[
+D \rightarrow T \rightarrow A \rightarrow V \rightarrow Y.
+\]</span></p>
+<p>Because the Hudson Yards dataset begins when the extension opens, a direct treatment effect cannot be estimated. Instead, the analysis examines post-opening development and ridership. Cumulative development strongly tracks station ridership and provides a better predictive description than elapsed time alone, which is consistent with an expansion-first process in which new accessibility accompanies continued development of the surrounding area.</p>
+<p>This also explains why the empirical models differ even though the PGM is shared. Los Angeles contains pre- and post-treatment observations, so it can speak to a short-run opening shift. New York starts at treatment, so it instead provides variation in post-opening development and ridership. In both cases, the regression specification is narrower than the full PGM: the models estimate the portions of the shared causal structure for which meaningful temporal variation exists.</p>
+<p>Importantly, calling one pathway “dominant” does not mean that the other arrows are absent. The blue pathway does not erase development from Los Angeles in principle, and the red pathway does not erase preexisting demand from New York. What changes is which part of the system is most visible in the available data and most central to the interpretation of each case.</p>
 </section>
 <section id="conclusions" class="level2" data-number="6">
 <h2 data-number="6" class="anchored" data-anchor-id="conclusions"><span class="header-section-number">6</span> Conclusions</h2>
+<p>This project compared two major rapid-transit expansions that entered very different urban environments: the 2015 extension of New York City’s 7 Line to Hudson Yards and the 2026 opening of Los Angeles Metro’s D Line Section 1. The central claim is not that the two expansions are unrelated, but that they can be understood as different dominant routes through the same broad transit-expansion causal system.</p>
+<p>In Los Angeles, the D Line entered an established Wilshire transit market already supported by population, employment, and continuous bus service. The Bayesian interrupted time-series model estimates a short-run level increase of approximately <strong>6,000 average weekday rail riders</strong>, with an 89% credible interval of approximately <strong>2,600 to 9,000 riders</strong>, after accounting for the pre-opening linear trend. This pattern is consistent with demand meeting infrastructure: riders appear to have been ready for the expansion, and the short-run ridership discontinuity lines up with that demand-first story.</p>
+<p>Hudson Yards presents a different pattern. Because the available ridership series begins with the opening of the extension, a direct treatment effect cannot be identified. Instead, cumulative post-opening development is strongly associated with station ridership, with a standardized posterior coefficient of approximately <strong>0.88</strong> and an 89% credible interval of <strong>0.77 to 0.99</strong>. The development model also performs better than a time-only model. Because development and elapsed time are highly correlated, this does not establish an independent causal effect of development. What it does suggest is that infrastructure may help enable future demand and development, with ridership growing alongside that longer post-opening process.</p>
+<p>Several limitations remain. The Los Angeles post-treatment period contains only two months of observations. The New York analysis cannot observe Hudson Yards ridership before treatment. Cumulative development and time are difficult to separate empirically in New York. And the accessibility measure simplifies a complex transit network into the share of services reachable with at most one transfer. These constraints do not invalidate the comparison, but they do mean the results should be read as carefully bounded evidence rather than as complete causal identification of every arrow in the PGM.</p>
+<p>Rather than asking whether rail expansion “works” in one universal way, this comparison suggests that we should ask what kind of urban environment the expansion is entering and which part of the causal system is most likely to matter there.</p>
 </section>
 <section id="references" class="level2" data-number="7">
 <h2 data-number="7" class="anchored" data-anchor-id="references"><span class="header-section-number">7</span> References</h2>
-<div id="refs" role="list">
-
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-cervero2009railway" class="csl-entry" role="listitem">
+Cervero, Robert. 2009. <span>“<a href="https://escholarship.org/uc/item/71v7m90b">Urban Development on Railway-Served Land: Lessons and Opportunities for the Developing World</a>.”</span> UCB-ITS-VWP-2009-13. University of California, Berkeley, Institute of Transportation Studies.
+</div>
+<div id="ref-cervero1997threeds" class="csl-entry" role="listitem">
+Cervero, Robert, and Kara Kockelman. 1997. <span>“<a href="https://doi.org/10.1016/S1361-9209(97)00009-6">Travel Demand and the 3Ds: Density, Diversity, and Design</a>.”</span> <em>Transportation Research Part D: Transport and Environment</em> 2 (3): 199–219.
+</div>
+<div id="ref-ewing2001built" class="csl-entry" role="listitem">
+Ewing, Reid, and Robert Cervero. 2001. <span>“Travel and the Built Environment: A Synthesis.”</span> <em>Transportation Research Record</em> 1780: 87–114.
+</div>
+<div id="ref-li2020rail" class="csl-entry" role="listitem">
+Li, Tao. 2020. <span>“<a href="https://doi.org/10.1111/1540-6229.12222">The Value of Access to Rail Transit in a Congested City: Evidence from Housing Prices in Beijing</a>.”</span> <em>Real Estate Economics</em> 48 (2): 556–98.
+</div>
+<div id="ref-lametro2026dline" class="csl-entry" role="listitem">
+Los Angeles County Metropolitan Transportation Authority. 2026. <span>“<a href="https://www.metro.net/about/metro-d-line-expansion-helps-drive-rail-ridership-to-highest-numbers-in-more-than-six-years/">Metro d Line Expansion Helps Drive Rail Ridership to Highest Numbers in More Than Six Years</a>.”</span>
+</div>
+<div id="ref-pan2017rail" class="csl-entry" role="listitem">
+Pan, Haixiao, Jing Li, Qing Shen, and Cheng Shi. 2017. <span>“<a href="https://doi.org/10.1016/j.trd.2017.09.016">What Determines Rail Transit Passenger Volume? Implications for Transit Oriented Development Planning</a>.”</span> <em>Transportation Research Part D: Transport and Environment</em> 57: 52–63.
+</div>
 </div>
 </section>
 
 </main>
 <!-- /main column -->
+<script type="application/vnd.jupyter.widget-state+json">
+{"state":{"3ade97aa854548e39298966b41e2d27e":{"model_module":"@jupyter-widgets/output","model_module_version":"1.0.0","model_name":"OutputModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/output","_model_module_version":"1.0.0","_model_name":"OutputModel","_view_count":null,"_view_module":"@jupyter-widgets/output","_view_module_version":"1.0.0","_view_name":"OutputView","layout":"IPY_MODEL_979285c751c8448896cc9a23a990b0db","msg_id":"","outputs":[{"data":{"text/html":"<pre style=\"white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace\">                                                                                                                   \n <span style=\"font-weight: bold\">                      </span> <span style=\"font-weight: bold\">           </span> <span style=\"font-weight: bold\">           </span> <span style=\"font-weight: bold\">           </span> <span style=\"font-weight: bold\"> Grad      </span> <span style=\"font-weight: bold\">                    </span> <span style=\"font-weight: bold\">          </span> <span style=\"font-weight: bold\">          </span> \n <span style=\"font-weight: bold\"> Progress             </span> <span style=\"font-weight: bold\"> Draw      </span> <span style=\"font-weight: bold\"> Divergen… </span> <span style=\"font-weight: bold\"> Step size </span> <span style=\"font-weight: bold\"> evals     </span> <span style=\"font-weight: bold\"> Speed              </span> <span style=\"font-weight: bold\"> Elapsed  </span> <span style=\"font-weight: bold\"> Remaini… </span> \n ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── \n  <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━</span> <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━━━━━━━━</span>   2000        0           0.684       3           2579.67 draws/s      0:00:01    0:00:00   \n  <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━</span> <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━━━━━━━━</span>   2000        0           0.952       7           2420.83 draws/s      0:00:01    0:00:00   \n  <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━</span> <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━━━━━━━━</span>   2000        0           0.759       3           2172.59 draws/s      0:00:01    0:00:00   \n  <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━</span> <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━━━━━━━━</span>   2000        0           0.671       3           1912.42 draws/s      0:00:01    0:00:00   \n                                                                                                                   \n</pre>\n","text/plain":"                                                                                                                   \n \u001b[1m                      \u001b[0m \u001b[1m           \u001b[0m \u001b[1m           \u001b[0m \u001b[1m           \u001b[0m \u001b[1m \u001b[0m\u001b[1mGrad     \u001b[0m\u001b[1m \u001b[0m \u001b[1m                    \u001b[0m \u001b[1m          \u001b[0m \u001b[1m          \u001b[0m \n \u001b[1m \u001b[0m\u001b[1mProgress            \u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mDraw     \u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mDivergen…\u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mStep size\u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mevals    \u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mSpeed             \u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mElapsed \u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mRemaini…\u001b[0m\u001b[1m \u001b[0m \n ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── \n  \u001b[38;2;31;119;180m━━━━━━\u001b[0m \u001b[38;2;31;119;180m━━━━━━━━━━━━━\u001b[0m   2000        0           0.684       3           2579.67 draws/s      0:00:01    0:00:00   \n  \u001b[38;2;31;119;180m━━━━━━\u001b[0m \u001b[38;2;31;119;180m━━━━━━━━━━━━━\u001b[0m   2000        0           0.952       7           2420.83 draws/s      0:00:01    0:00:00   \n  \u001b[38;2;31;119;180m━━━━━━\u001b[0m \u001b[38;2;31;119;180m━━━━━━━━━━━━━\u001b[0m   2000        0           0.759       3           2172.59 draws/s      0:00:01    0:00:00   \n  \u001b[38;2;31;119;180m━━━━━━\u001b[0m \u001b[38;2;31;119;180m━━━━━━━━━━━━━\u001b[0m   2000        0           0.671       3           1912.42 draws/s      0:00:01    0:00:00   \n                                                                                                                   \n"},"metadata":{},"output_type":"display_data"}],"tabbable":null,"tooltip":null}},"7b81229fa42e407692047735c45f6881":{"model_module":"@jupyter-widgets/output","model_module_version":"1.0.0","model_name":"OutputModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/output","_model_module_version":"1.0.0","_model_name":"OutputModel","_view_count":null,"_view_module":"@jupyter-widgets/output","_view_module_version":"1.0.0","_view_name":"OutputView","layout":"IPY_MODEL_b10628e55eed49288d9012a89c889918","msg_id":"","outputs":[{"data":{"text/html":"<pre style=\"white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace\">                                                                                                                   \n <span style=\"font-weight: bold\">                      </span> <span style=\"font-weight: bold\">           </span> <span style=\"font-weight: bold\">           </span> <span style=\"font-weight: bold\">           </span> <span style=\"font-weight: bold\"> Grad      </span> <span style=\"font-weight: bold\">                    </span> <span style=\"font-weight: bold\">          </span> <span style=\"font-weight: bold\">          </span> \n <span style=\"font-weight: bold\"> Progress             </span> <span style=\"font-weight: bold\"> Draw      </span> <span style=\"font-weight: bold\"> Divergen… </span> <span style=\"font-weight: bold\"> Step size </span> <span style=\"font-weight: bold\"> evals     </span> <span style=\"font-weight: bold\"> Speed              </span> <span style=\"font-weight: bold\"> Elapsed  </span> <span style=\"font-weight: bold\"> Remaini… </span> \n ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── \n  <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━</span> <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━━━━━━━━</span>   2000        0           0.711       7           3274.18 draws/s      0:00:00    0:00:00   \n  <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━</span> <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━━━━━━━━</span>   2000        0           1.097       7           2998.57 draws/s      0:00:01    0:00:00   \n  <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━</span> <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━━━━━━━━</span>   2000        0           0.959       3           2671.84 draws/s      0:00:01    0:00:00   \n  <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━</span> <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━━━━━━━━</span>   2000        0           0.827       3           2244.37 draws/s      0:00:01    0:00:00   \n                                                                                                                   \n</pre>\n","text/plain":"                                                                                                                   \n \u001b[1m                      \u001b[0m \u001b[1m           \u001b[0m \u001b[1m           \u001b[0m \u001b[1m           \u001b[0m \u001b[1m \u001b[0m\u001b[1mGrad     \u001b[0m\u001b[1m \u001b[0m \u001b[1m                    \u001b[0m \u001b[1m          \u001b[0m \u001b[1m          \u001b[0m \n \u001b[1m \u001b[0m\u001b[1mProgress            \u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mDraw     \u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mDivergen…\u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mStep size\u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mevals    \u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mSpeed             \u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mElapsed \u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mRemaini…\u001b[0m\u001b[1m \u001b[0m \n ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── \n  \u001b[38;2;31;119;180m━━━━━━\u001b[0m \u001b[38;2;31;119;180m━━━━━━━━━━━━━\u001b[0m   2000        0           0.711       7           3274.18 draws/s      0:00:00    0:00:00   \n  \u001b[38;2;31;119;180m━━━━━━\u001b[0m \u001b[38;2;31;119;180m━━━━━━━━━━━━━\u001b[0m   2000        0           1.097       7           2998.57 draws/s      0:00:01    0:00:00   \n  \u001b[38;2;31;119;180m━━━━━━\u001b[0m \u001b[38;2;31;119;180m━━━━━━━━━━━━━\u001b[0m   2000        0           0.959       3           2671.84 draws/s      0:00:01    0:00:00   \n  \u001b[38;2;31;119;180m━━━━━━\u001b[0m \u001b[38;2;31;119;180m━━━━━━━━━━━━━\u001b[0m   2000        0           0.827       3           2244.37 draws/s      0:00:01    0:00:00   \n                                                                                                                   \n"},"metadata":{},"output_type":"display_data"}],"tabbable":null,"tooltip":null}},"979285c751c8448896cc9a23a990b0db":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"a86b2f5ce1be4040888735905b410966":{"model_module":"@jupyter-widgets/output","model_module_version":"1.0.0","model_name":"OutputModel","state":{"_dom_classes":[],"_model_module":"@jupyter-widgets/output","_model_module_version":"1.0.0","_model_name":"OutputModel","_view_count":null,"_view_module":"@jupyter-widgets/output","_view_module_version":"1.0.0","_view_name":"OutputView","layout":"IPY_MODEL_c841519de57c485fb727542247efad4c","msg_id":"","outputs":[{"data":{"text/html":"<pre style=\"white-space:pre;overflow-x:auto;line-height:normal;font-family:Menlo,'DejaVu Sans Mono',consolas,'Courier New',monospace\">                                                                                                                   \n <span style=\"font-weight: bold\">                      </span> <span style=\"font-weight: bold\">           </span> <span style=\"font-weight: bold\">           </span> <span style=\"font-weight: bold\">           </span> <span style=\"font-weight: bold\"> Grad      </span> <span style=\"font-weight: bold\">                    </span> <span style=\"font-weight: bold\">          </span> <span style=\"font-weight: bold\">          </span> \n <span style=\"font-weight: bold\"> Progress             </span> <span style=\"font-weight: bold\"> Draw      </span> <span style=\"font-weight: bold\"> Divergen… </span> <span style=\"font-weight: bold\"> Step size </span> <span style=\"font-weight: bold\"> evals     </span> <span style=\"font-weight: bold\"> Speed              </span> <span style=\"font-weight: bold\"> Elapsed  </span> <span style=\"font-weight: bold\"> Remaini… </span> \n ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── \n  <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━</span> <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━━━━━━━━</span>   2000        0           0.559       7           2055.70 draws/s      0:00:01    0:00:00   \n  <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━</span> <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━━━━━━━━</span>   2000        0           0.497       7           1990.31 draws/s      0:00:01    0:00:00   \n  <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━</span> <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━━━━━━━━</span>   2000        0           0.626       7           1882.04 draws/s      0:00:01    0:00:00   \n  <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━</span> <span style=\"color: #1f77b4; text-decoration-color: #1f77b4\">━━━━━━━━━━━━━</span>   2000        0           0.582       7           1744.84 draws/s      0:00:01    0:00:00   \n                                                                                                                   \n</pre>\n","text/plain":"                                                                                                                   \n \u001b[1m                      \u001b[0m \u001b[1m           \u001b[0m \u001b[1m           \u001b[0m \u001b[1m           \u001b[0m \u001b[1m \u001b[0m\u001b[1mGrad     \u001b[0m\u001b[1m \u001b[0m \u001b[1m                    \u001b[0m \u001b[1m          \u001b[0m \u001b[1m          \u001b[0m \n \u001b[1m \u001b[0m\u001b[1mProgress            \u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mDraw     \u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mDivergen…\u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mStep size\u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mevals    \u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mSpeed             \u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mElapsed \u001b[0m\u001b[1m \u001b[0m \u001b[1m \u001b[0m\u001b[1mRemaini…\u001b[0m\u001b[1m \u001b[0m \n ───────────────────────────────────────────────────────────────────────────────────────────────────────────────── \n  \u001b[38;2;31;119;180m━━━━━━\u001b[0m \u001b[38;2;31;119;180m━━━━━━━━━━━━━\u001b[0m   2000        0           0.559       7           2055.70 draws/s      0:00:01    0:00:00   \n  \u001b[38;2;31;119;180m━━━━━━\u001b[0m \u001b[38;2;31;119;180m━━━━━━━━━━━━━\u001b[0m   2000        0           0.497       7           1990.31 draws/s      0:00:01    0:00:00   \n  \u001b[38;2;31;119;180m━━━━━━\u001b[0m \u001b[38;2;31;119;180m━━━━━━━━━━━━━\u001b[0m   2000        0           0.626       7           1882.04 draws/s      0:00:01    0:00:00   \n  \u001b[38;2;31;119;180m━━━━━━\u001b[0m \u001b[38;2;31;119;180m━━━━━━━━━━━━━\u001b[0m   2000        0           0.582       7           1744.84 draws/s      0:00:01    0:00:00   \n                                                                                                                   \n"},"metadata":{},"output_type":"display_data"}],"tabbable":null,"tooltip":null}},"b10628e55eed49288d9012a89c889918":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}},"c841519de57c485fb727542247efad4c":{"model_module":"@jupyter-widgets/base","model_module_version":"2.0.0","model_name":"LayoutModel","state":{"_model_module":"@jupyter-widgets/base","_model_module_version":"2.0.0","_model_name":"LayoutModel","_view_count":null,"_view_module":"@jupyter-widgets/base","_view_module_version":"2.0.0","_view_name":"LayoutView","align_content":null,"align_items":null,"align_self":null,"border_bottom":null,"border_left":null,"border_right":null,"border_top":null,"bottom":null,"display":null,"flex":null,"flex_flow":null,"grid_area":null,"grid_auto_columns":null,"grid_auto_flow":null,"grid_auto_rows":null,"grid_column":null,"grid_gap":null,"grid_row":null,"grid_template_areas":null,"grid_template_columns":null,"grid_template_rows":null,"height":null,"justify_content":null,"justify_items":null,"left":null,"margin":null,"max_height":null,"max_width":null,"min_height":null,"min_width":null,"object_fit":null,"object_position":null,"order":null,"overflow":null,"padding":null,"right":null,"top":null,"visibility":null,"width":null}}},"version_major":2,"version_minor":0}
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
   const toggleBodyColorMode = (bsSheetEl) => {
